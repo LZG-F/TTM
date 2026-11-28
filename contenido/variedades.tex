@@ -172,7 +172,7 @@ Veamos entonces dos cosas importantes relacionadas a las derivada parciales.
 	Sean $N$ y $M$ variedades. Decimos que un mapa continuo $F \colon N \to M$ es un difeomorfismo si es biyectivo, $C^{\infty}$ y tal que su inversa $F^{-1}$ es $C^{\infty}$.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{Mapas coordenados son difeomorfismos}
 	Si $(U,\phi)$ es una carta en una variedad $M$ de dimensión $n$, entonces su mapa coordenado $\phi \colon U \to \phi(U) \subset \R^{n}$ es un difeomorfismo.
 \end{proposition}
 \begin{proof}
@@ -221,4 +221,86 @@ La adición y multiplicación de funciones hacen de $C_{p}^{\infty}(M)$ en un an
 	De esta manera, es posible comprobar que $\partial \slash \partial x^{i} \big|_{p} \colon C_{p}^{\infty} \to \R$, satisface la propiedad de derivación, por lo que es un vector tangente en $p$.
 \end{example}
 
+Ahora, buscamos dar una noción de derivada para mapas entre variedades.
+
+\begin{definition}
+	Sea $F \colon N \to M$ un mapa $C^{\infty}$. En cada punto $p \in N$, el mapa $F$ induce un mapa lineal entre espacios tangentes, que llamaremos el \textbf{diferencial en $p$},
+	\[ F_{*} \colon T_{p}N \to T_{F(p)}M, \]
+	de la siguiente manera. Si $X_{p} \in T_{p}N$, entonces $F_{*}(X_{p})$ es el vector tangente en $T_{F(P)}M$, definido por
+	\[ (F_{*}(X_{p})) f = X_{p}(f \circ F) \in \R, \quad \text{para } f \in C_{F(p)}^{\infty}(M). \]
+\end{definition}
+
+Ver que esto está bien definido, basta ver que $F_{*}(X_{p})$ es una derivación en $F(p)$ y que $F_{*} \colon T_{p}N \to T_{F(p)}M$, cosas que no son muy difíciles de comprobar. Además, algo que es importante a notar, es que la definición depende de un punto $p$, por lo que en caso que sea necesario, escribimos $F_{*,p}$ para codificar la dependecia de manera explicita. \par
+
+\begin{example}
+	El diferencial del mapa identidad $\mathds{1}_{M} \colon M \to M$ en un punto $p \in M$ cualquiera es la identidad
+	\[ \mathds{1}_{T_{p}M} \colon T_{p}M \to T_{p}M, \]
+	puesto que
+	\[ ((\mathds{1}_{M})_{*} X_{p}) f = X_{p}(f \circ \mathds{1}_{M}) = X_{p} f, \]
+	para cualquier $X_{p} \in T_{p}M$ y $f \in C_{p}^{\infty}(M)$.
+\end{example}
+
+Por supuesto, algo natural a preguntarse es si, al igual que en cálculo, tenemos una regla de la cadena. Esto, en efecto, se cumple.
+
+\begin{theorem}
+	Si $F \colon N \to M$ y $G \colon M \to P$ son mapas $C^{\infty}$ entre variedades y $p \in N$, entonces
+	\[ (G \circ F)_{*,p} = G_{*,F(p)} \circ F_{*,p}. \]
+\end{theorem}
+\begin{proof}
+	Sea $X_{p} \in T_{p}N$ y $f$ una función $C^{\infty}$ en $G(F(p))$ sobre la variedad $P$. Entonces
+	\[ ((G \circ F)_{*} X_{p}) f  = X_{p}(f \circ G \circ F) \]
+	y 
+	\[ ((G_{*} \circ F_{*}) X_{p}) f = (G_{*}(F_{*} X_{p})) f = (F_{*} X_{p})(f \circ G) = X_{p} (f \circ G \circ F). \qedhere \]
+\end{proof}
+
+\begin{corollary}\label{Difeomorfismo implica isomorfismo}
+	Si $F \colon N \to M$ es un difeomorfismo de variedades y $p \in N$, entonces $F_{*} \colon T_{p}N \to T_{F(p)}M$ es un isomorfismo de espacios vectoriales.
+\end{corollary}
+\begin{proof}
+	Dado que $F$ es difeomorfismo, existe $G \colon M \to N$ tal que $F \circ G = \mathds{1}_{M}$ y $G \circ F = \mathds{1}_{N}$. Por la regla de la cadena,
+	\begin{align*}
+		G_{*} \circ F_{*} &= (G \circ F)_{*} = (\mathds{1}_{N}) = \mathds{1}_{T_{p}N}, \\
+		F_{*} \circ G_{*} & = (F \circ G)_{*} = (\mathds{1}_{M}) = \mathds{1}_{T_{p}M}.
+	\end{align*}
+	Por lo tanto, $F_{*}$ es isomorfismo.
+\end{proof}
+
+\begin{corollary}[Invarianza de Dimensión]
+	Si un abierto $U \subset \R^{n}$ es difeomorfo a un abierto $V \subset \R^{m}$, entonces $n = m$.
+\end{corollary}
+\begin{proof}
+	Sea $F \colon U \to V$ un difeomorfismo y sea $p \in U$. Por el corolario \ref{Difeomorfismo implica isomorfismo}, $F_{*,p} \colon T_{p}U \to T_{F(p)}V$ es un isomorfismo de espacios vectoriales. Dado que tenemos isomorfismos de la forma $T_{p}U \simeq \R^{n}$ y $T_{F(p)}V \simeq R^{m}$, debe ocurrir que $n = m$.
+\end{proof}
+
+Ahora, buscamos describir el espacio tangente mediante alguna base de derivaciones. Para ello, recordemos que para una carta $(U, \phi)$, definimos $x^{i} = r^{i} \circ \phi$. Por la proposición \ref{Mapas coordenados son difeomorfismos}, sabemos que $\phi \colon U \to \R^{n}$ es un difeomorfismo en su imagen, y por el corolario \ref{Difeomorfismo implica isomorfismo}, su diferencial
+\[ \phi_{*} \colon T_{p}M \to T_{\phi(p)}\R^{n} \]
+es un isomorfismo de espacios vectoriales. En particular, el espacio tangente $T_{p}M$ tiene la misma dimensión $n$ que la variedad $M$.
+
+\begin{proposition}\label{Imagen derivadas parciales bajo diferencial}
+	Sea $(U,\phi) = (U,x^{1},\dots,x^{n})$ una carta de un punto $p$ sobre una variedad $M$. Entonces
+	\[ \phi_{*} \left( \frac{\partial}{\partial x^{i}} \bigg|_{p} \right) = \frac{\partial}{\partial r^{i}} \bigg|_{\phi(p)}. \]
+\end{proposition}
+\begin{proof}
+	Para cualquier $f \in C_{\phi(p)}^{\infty}(\R^{n})$, tenemos
+	\begin{align*}
+		\phi_{*} \left( \frac{\partial}{\partial x^{i}} \bigg|_{p} \right) &= \frac{\partial}{\partial x^{i}} \bigg|_{p} (f \circ \phi) \\
+		&= \frac{\partial}{\partial r^{i}} \bigg|_{\phi(p)} (f \circ \phi \circ \phi^{-1}) \\
+		&= \frac{\partial}{\partial r^{i}} \bigg|_{\phi(p)} f.
+	\end{align*}
+\end{proof}
+
+\begin{proposition}
+	Si $(U, \phi) = (U, x^{1}, \dots, x^{n})$ es una carta que contiene a $p$, entonces el espacio tangente $T_{p}M$ tiene una base
+	\[ \frac{\partial}{\partial x^{1}} \bigg|_{p}, \dots, \frac{\partial}{\partial x^{n}} \bigg|_{p}. \]
+\end{proposition}
+\begin{proof}
+	Un isomorfismo de espacios vectoriales envía base en base. Por proposición \ref{Imagen derivadas parciales bajo diferencial}, $\phi_{*} \colon T_{p}M \to T_{p}R^{n}$ mapea $\partial \slash \partial x^{1} |_{p},\dots, \partial \slash \partial x^{n} |_{p}$ hacia $\partial \slash \partial r^{1} |_{\phi(p)},\dots, \partial \slash \partial r^{n} |_{\phi(p)}$, que es base del espacio tangente $T_{\phi(p)}(\R^{n})$. Entonces, $\partial \slash \partial x^{1} |_{p},\dots, \partial \slash \partial x^{n} |_{p}$ es base de $T_{p}M$.
+\end{proof}
+
 \subsection{Inmersión vs Encaje}
+
+Hacia finales de este informe, nos será de utilidad tener un poco de intuición de lo que es una inmersión.
+
+\begin{definition}
+	Un mapa $F \colon N \to M$ $C^{\infty}$ se dice una \textbf{inmersión} en $p \in M$
+\end{definition}

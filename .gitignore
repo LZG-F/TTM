@@ -11,3 +11,6 @@
 *.blg
 *.run.xml
 orden_presentación.tex
+
+/beamer/*
+/beamer_0/*

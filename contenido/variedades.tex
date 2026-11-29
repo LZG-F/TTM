@@ -1,6 +1,7 @@
 \section{Variedades}
 
-\cite[\S 1, 5 y 8]{TuManifolds}
+
+El objetivo de esta primera sección, será introducir la noción de variedad diferenciable, para luego asociarle apropiadamente la noción de espacio tangente. Con ello, tendremos lo suficiente para hablar de mapas entre variedades, sus diferenciales asociados e inmersiones. Para finalizar, dedicaremos un pequeño espacio para hablar del fibrado tangente, cuyo nombre nos dará una motivación para entender a qué nos referimos con fibrado. Para esta exposición, nos basamos en Tu \cite[\S 1, 5 y 8]{TuManifolds}.
 
 \subsection{Variedades Topológicas}
 
@@ -195,7 +196,6 @@ Veamos entonces dos cosas importantes relacionadas a las derivada parciales.
 \end{proof}
 
 
-% Estas dos subsecciones que siguen quizá tengan que ir en otra sección aparte.
 \subsection{El Espacio Tangente}
 
 \begin{definition}
@@ -214,6 +214,8 @@ La adición y multiplicación de funciones hacen de $C_{p}^{\infty}(M)$ en un an
 \begin{definition}
 	Un \textbf{vector tangente} en $p$ en una variedad $M$ es una derivación en $p$. Con ello, los vectores tangentes en un punto $p$ forman un espacio vectorial $T_{p}M$, llamado el \textbf{espacio tangente} de $M$ en $p$.
 \end{definition}
+
+Antes que nada, notemos que esto es información puramente local. En efecto, si $U$ es una vecindad de $p \in M$, entonces el conjunto de gérmenes $C_{p}^{\infty}(U)$ es igual a $C_{p}^{\infty}(M)$. Por lo tanto, $T_{p}U = T_{p}M$.
 
 \begin{example}
 	Definimos las derivadas parciales sobre una carta coordenada $(U,\phi) = (U,x^{1},\dots,x^{n})$ de un punto $p \in M$, de tal manera que para una función $f$ a valores reales, que es $C^{\infty}$ en una vecindad de $p$, su derivada parcial está dada por
@@ -289,7 +291,7 @@ es un isomorfismo de espacios vectoriales. En particular, el espacio tangente $T
 	\end{align*}
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{Base para el Espacio Tangente}
 	Si $(U, \phi) = (U, x^{1}, \dots, x^{n})$ es una carta que contiene a $p$, entonces el espacio tangente $T_{p}M$ tiene una base
 	\[ \frac{\partial}{\partial x^{1}} \bigg|_{p}, \dots, \frac{\partial}{\partial x^{n}} \bigg|_{p}. \]
 \end{proposition}
@@ -297,10 +299,75 @@ es un isomorfismo de espacios vectoriales. En particular, el espacio tangente $T
 	Un isomorfismo de espacios vectoriales envía base en base. Por proposición \ref{Imagen derivadas parciales bajo diferencial}, $\phi_{*} \colon T_{p}M \to T_{p}R^{n}$ mapea $\partial \slash \partial x^{1} |_{p},\dots, \partial \slash \partial x^{n} |_{p}$ hacia $\partial \slash \partial r^{1} |_{\phi(p)},\dots, \partial \slash \partial r^{n} |_{\phi(p)}$, que es base del espacio tangente $T_{\phi(p)}(\R^{n})$. Entonces, $\partial \slash \partial x^{1} |_{p},\dots, \partial \slash \partial x^{n} |_{p}$ es base de $T_{p}M$.
 \end{proof}
 
-\subsection{Inmersión vs Encaje}
-
-Hacia finales de este informe, nos será de utilidad tener un poco de intuición de lo que es una inmersión.
+Por último, gracias al diferencial, podemos definir las inmersiones. Esto será algo que nos interesará estudiar hacia el final de este informe, por lo que será importante tener un poco de intuición al respecto.
 
 \begin{definition}
-	Un mapa $F \colon N \to M$ $C^{\infty}$ se dice una \textbf{inmersión} en $p \in M$
+	Un mapa suave $F \colon N \to M$ $C^{\infty}$ se dice una \textbf{inmersión} si el diferencial $F_{*,p} \colon T_{p}N \to T_{F(p)}M$ es inyectivo para todo $p \in N$.
 \end{definition}
+
+Podemos pensar las inmersiones como si estuviesemos pidiendo que todos los espacios tangentes en $N$ sobreviven en toda dimensión, como subespacio vectorial de los tangentes, asociados por $F$, en $M$. Notar que no estamos pidiendo que el mapa $F$ sea inyectivo, por lo que es posible que, bajo este mapa, dos espacios tangetes sobre $N$ se terminen identificando, en el mismo punto, como el mismo espacio tangente.
+
+\begin{example}
+	Podemos construir una inmersión del plano proyectivo real sobre $\R^{3}$.
+	\begin{figure}[htp]
+		\centering
+		\includegraphics[width=11cm]{beamer_0/contenido/InmersionProyectivo.png}
+		\caption{$\R P^{2}$ inmerso en $\R^{3}$ \cite{TuManifolds}.}
+		\label{fig:InmersionProyectivo}
+	\end{figure}
+\end{example}
+
+\begin{example}
+	Podemos pensar la proyección $\pi \colon S^{n} \to \R P^{n}$ como una inmersión. En efecto, para un punto $p \in S^{n}$, podemos encontrar una vecindad $U$ de $p$ tal que no contenga a su antipodal. De esta manera, podemos notar que $\pi|_{U} \colon U \to \pi(U)$ es un difeomorfismo, por lo que
+	\[ \pi_{*,p} \colon T_{p}S^{n} \to T_{\pi(p)}\R P^{n} \]
+	es un isomorfismo lineal.
+\end{example}
+
+\subsection{El Fibrado Tangente}
+
+Sea $M$ $n$-variedad diferenciable y sea $\{ (U_{\alpha}, \phi_{\alpha}) \}$ un atlas maximal para $M$. Asumimos la notación para toda la sección.
+
+\begin{definition}
+	El \textbf{fibrado tangente} de $M$ es la unión de todos los espacios tangentes de $M$
+	\[ \mathbf{T}M = \coprod_{p \in M} T_{p}M. \]
+\end{definition}
+
+Esta unión disjunta es igual a una unión $\bigcup_{p \in M} T_{p}M$, por lo que la notación es mera elección. Se puede ilustrar en la figura \ref{fig:EspaciosTangentes}, que en la intersección de los tangentes, los vectores son claramente distintos. A priori, la razón para escoger esta notación tiene que ver con la forma en que representamos los puntos en el conjunto, pero utilizaremos ambas de manera intercambiable. De esta manera, $\mathbf{T}M$ está compuesto por los pares $(p,v)$ tales que $v \in T_{p}M$.
+
+\begin{figure}[htp]
+	\centering
+	\includegraphics[width=5cm]{contenido/TangentesCirculo.png}
+	\caption{Dos espacios tangentes en el círculo \cite{TuManifolds}.}
+	\label{fig:EspaciosTangentes}
+\end{figure}
+
+De esta manera, debemos pensar en el fibrado tangente $\mathbf{T}M$ como la variedad $M$ viviendo con todos sus espacios tangentes asociados al mismo tiempo. \par
+
+Por otro lado, es válido preguntarse sobre la necesidad de hablar de fibrado tangente antes de definir el concepto de fibrado. Una de las respuestas para ello es que, esta construcción, tiene una estructura diferenciable, por lo que el fibrado tangente será una variedad diferenciable. Ahora bien, antes de ello, debemos darle una topología a este espacio. \par
+
+Primero, notar que tenemos una proyección $\pi \colon \mathbf{T}M \to M$ dada por $\pi(p,v) = p$. Si $(U, \phi) = (U, x^{1},\dots,x^{n}$ es una carta en $M$, sea
+\[ \mathbf{T}U = \bigcup_{p \in U} T_{p}U = \bigcup_{p \in U} T_{p}M. \]
+Por proposición \ref{Base para el Espacio Tangente}, para un punto $p \in U$, tenemos una base $\partial \slash \partial x^{1}|_{p},\dots, \partial \slash \partial x^{n}|_{p}$ para $T_{p}M$. Por lo tanto, un vector $v \in T_{p}M$ puede ser escrito de manera única como una combinación lineal
+\[ v = \sum_{i=1}^{n} c^{i} \frac{\partial}{\partial x^{i}} \bigg|_{p}. \]
+Claramente, los coeficientes $c^{i} = c^{i}(v)$ dependen de $v$, por lo que son funciones en $\mathbf{T}U$. Sea $\overline{x}^{i} = x^{i} \circ \pi$ y definamos $\tilde{\phi} \colon \mathbf{T}M \to \phi(U) \times \R^{n}$ por
+\[ (p,v) \mapsto (x^{1}(p), \dots, x^{n}(p), c^{1}(v),\dots,c^{n}(v)) = (\overline{x}^{1},\dots,\overline{x}^{n},c^{1},\dots,c^{n})(v). \]
+Luego, $\tilde{\phi}$ tiene inversa
+\[ (\phi(p), c^{1},\dots,c^{n}) \mapsto \sum_{i=1}^{n} c^{i} \frac{\partial}{\partial x^{i}} \bigg|_{p}, \]
+por lo que es una biyección. Utilizaremos este mapa $\tilde{\phi}$ para transportar la topología de $\phi(U) \times \R^{n}$ hacia $\mathbf{T}U$. En efecto, un conjunto $A$ en $\mathbf{T}U$ es abierto si y solo si $\tilde{\phi}(A)$ es abierto en $\phi(U) \times \R^{n}$ con la topología estándar inducida como subconjunto de $\R^{2n}$. \par
+
+Sea $\mathscr{B}$ la colección de todos los abiertos de $\mathbf{T}U_{\alpha}$, donde $U_{\alpha}$ son los abiertos coordenados de la estructura diferenciable en $M$:
+\[ \mathscr{B} = \bigcup_{\alpha} \{ A \ | \ A \text{ abierto en } \mathbf{T}U_{\alpha},\, U_{\alpha} \text{ abierto coordenado de } M \}. \]
+Finalmente, al fibrado tangente $\mathbf{T}M$, le damos la topología generada por la base $\mathscr{B}$. Por supuesto, es necesario confirmar que $\mathscr{B}$ cumple las condiciones necesarias para ser base de una topología, pero no es algo que nos interese demostrar para este informe. \par
+
+Otros resultados que no probaremos, pero que son necesarios de enunciar, son los siguientes.
+
+\begin{lemma}
+	El fibrado tangente $\mathbf{T}M$ de una variedad $M$ es segundo contable.
+\end{lemma}
+
+\begin{lemma}
+	El fibrado tangente $\mathbf{T}M$ de una variedad $M$ es Hausdorff.
+\end{lemma}
+
+Con ello, lo único que nos falta para ver que $\mathbf{T}M$ es efectivamente una variedad, es construir su estructura diferenciable. En particular, mostraremos que si $\{ (U_{\alpha}, \phi_{\alpha}) \}$ es un atlas para $M$, entonces $\{ (\mathbf{T}U_{\alpha}, \tilde{\phi}_{\alpha} \}$ es un atlas para $\mathbf{T}M$. Claramente, $\mathbf{T}M = \bigcup_{\alpha} \mathbf{T} U_{\alpha}$, por lo que solo nos falta mostrar que, en $(\mathbf{T}U_{\alpha}) \cap (\mathbf{T}U_{\beta})$, los mapas $\tilde{\phi}_{\alpha}$ y $\tilde{\phi}_{\beta}$ son compatibles.
+

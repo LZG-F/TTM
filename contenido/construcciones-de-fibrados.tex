@@ -1,7 +1,7 @@
 \newpage
 \section{Construcciones de Fibrados Vectoriales a Partir de Otros}
 
-\cite[\S 3]{ClasesCaracteristicas}.
+Ya teniendo algunos ejemplos de fibrados vectoriales reales, podemos preguntarnos si, a partir de ellos, podemos construir fibrados nuevos. Durante esta sección presentamos las construcciones que nos serán de mayor utilidad posteriormente. Para lo expuesto en este capítulo, nos basamos en Milnor-Stasheff \cite[\S 3]{ClasesCaracteristicas}.
 
 \subsection{Fibrados Inducidos}
 
@@ -14,19 +14,22 @@ B_1 \arrow[r, "f"{xshift=-4pt}, shorten <=-4pt, shorten >=4pt, xshift=-2pt] & B
 \end{tikzcd} \]
 donde $\hat{f}(b,e) = e$. La estructura de espacio vectorial en $\pi_{1}^{-1}(b)$ está definida por
 \[ t_{1}(b,e_{1}) + t_{2}(b,e_{2}) = (b, t_{1}e_{1} + t_{2}e_{2}). \]
-Notemos que, con esta estructura, se da el caso que $e_{1},e_{2} \in E$ pertenecen a la misma fibra en $\xi$, dado que el diagrama anterior conmuta. Luego, no es dificil ver que $\hat{f}$ envía el espacio vectorial $F_{b}(f^{*}\xi)$ al espacio vectorial $F_{f(b)}(\xi)$ de manera isomorfa. \par
+Notemos que, con esta estructura, se da el caso que $e_{1},e_{2} \in E_{1}$ pertenecen a la misma fibra en $\xi$, dado que el diagrama anterior conmuta. Luego, no es dificil ver que $\hat{f}$ envía el espacio vectorial $F_{b}(f^{*}\xi)$ al espacio vectorial $F_{f(b)}(\xi)$ de manera isomorfa. Es decir, podemos pensar que en cada punto $b \in B_{1}$, estamos pegando una copia de la fibra $\pi^{-1}(f(b))$. \par
 Para asegurarnos de que esta construcción nos está dando, en efecto, un nuevo fibrado vectorial, debemos verificar que se cumple la condición de trivialización local. Es decir, si $(U,h)$ es un sistema de coordenadas locales para $\xi$, definimos $U_{1} = f^{-1}(U)$ y
 \[ h_{1} \colon U_{1} \times \R^{n} \to \pi_{1}^{-1}(U_{1}), \]
 de tal manera que $h_{1}(b,x) = (b, h(f(b), x))$.
 %Aún no estoy seguro de si quiero dejar esto en un lemma o continuar explicando de manera natural. Supongo que esto va a depender de si mi demostración se extiende mucho o no.
-\begin{lemma}
+\begin{proposition}
 	$(U_{1}, h_{1})$ es un sistema de coordenadas locales para $f^{*}\xi$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Si $(U,h)$ es un sistema de coordenadas locales para $\xi$, definimos $U_{1} = f^{-1}(U)$ y
+	\[ h_{1} \colon U_{1} \times \R^{n} \to \pi_{1}^{-1}(U_{1}), \]
+	dada por $h_{1}(b,x) = (b, h(f(b),x))$. Combinando el hecho de que $h_{1}$ es la identidad en la primera coordanada, junto con que $h$ es homeomorfismo, podemos afirmar que $h_{1}$ es homeomorfismo. El isomorfismo lineal hacia las fibras viene de que $h$ se restringe a un isomorfismo lineal hacia las fibras. Por lo tanto, $(U_{1}, h_{1})$ es un sistema de coordenadas locales para $f^{*} \xi$.
 \end{proof}
 
-Es importante notar que si $\xi$ es trivial, entonces $f^{*}\xi$ también lo será. \par
+Es importante notar que si $\xi$ es trivial, entonces $f^{*}\xi$ también lo será. \\[0.1pt]
+
 El anterior diagrama conmutativo sugiere el siguiente concepto que, a priori, es más general. El lemma que vendrá luego dejará en claro por qué esto es sólo \textit{a priori}.
 
 \begin{definition}
@@ -43,7 +46,9 @@ es continua.
 	Si $g \colon E(\xi) \to E(\eta)$ es un mapa de fibrados, con $\bar{g}$ su mapa correspondiente entre espacios bases, entonces $\eta$ es isomorfo al fibrado inducido $\bar{g}^{*}\xi$.
 \end{lemma}
 \begin{proof}
-	...
+	Definamos $h \colon E(\eta) \to E(\bar{g} \xi)$ por
+	\[ h(e) = (\pi(e), g(e)), \]
+	donde $\pi$ el mapa de proyección de $\eta$. Claramente $h$ es continua. Por otro lado, por trivialización local, podemos tomar $e = (b, x)$, con $x \in \R^{n}$. Entonces, $h(e) = (b, g(b,x))$, pero dado que $g$ se restringe a un isomorfismo lineal entre fibras, si dejamos libre el término $x \in \R^{n}$, entonces $h$ también se restringe a un isomorfismo lineal entre las fibras correspondientes. Por la proposición \ref{Herramienta para demostrar teorema}, $h$ es un isomorfismo de fibrados.
 \end{proof}
 
 \subsection{Productos Cartesianos}

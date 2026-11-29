@@ -126,7 +126,30 @@ Si bien sus demostraciones no son de nuestro interés, de esta manera, cuando de
 	$\R P^{n}$ tiene una estructura diferenciable.
 \end{proposition}
 \begin{proof}
-	...
+	Sean $[a^{0}, \dots, a^{n}]$ las coordenadas homogéneas en el espacio proyectivo $\R P^{n}$. Notar que la $i$-ésima coordenada $a^{i}$ no está bien definida, pero sí tenemos una noción bien definida de si una coordenada es no nula. En tal caso, también podemos hablar de los ratios $a^{j} \slash a^{i}$, cuando $a^{i} \neq 0$. Luego, definimos
+	\[ U_{i} = \{ [a^{0},\dots,a^{n}] \in \R P^{n} \ | \ a^{0} \neq 0 \}. \]
+	Cada $p \in U_{i}$ puede ser escrito de manera única de la siguiente forma
+	\[ p = [a^{0}, \dots, a^{i-1}, 1, a^{i+1}, \dots, a^{n}]. \]
+	De esta manera, definimos
+	\[ \phi_{i} \colon U_{i} \to \R^{n}, \]
+	con
+	\[ [a^{0}, \dots, a^{n}] \mapsto \left( \frac{a^{0}}{a^{i}}, \dots, \widehat{\frac{a^{i}}{a^{i}}}, \dots, \frac{a^{n}}{a^{i}} \right), \]
+	donde el signo $\widehat{}$ sobre $a^{i} \slash a^{i}$, significa que esa entrada debe ser omitida. Además, notemos que cada uno de estos mapas tiene una inversa continua dada por
+	\[ (b^{0},\dots,b^{n-1}) \mapsto (b^{0},\dots,1,\dots, b^{n-1}), \]
+	donde estamos insertando un $1$ en la $i$-ésima posición. Por lo tanto, cada $\phi_{i}$ es un homoeomorfismo, lo que nos dice que $\R P^{n}$ es localmente Euclídeo, con cartas $(U_{i}, \phi_{i})$. \par
+	Luego, notemos que en la intersección $U_{0} \cap U_{1}$, tenemos que $a^{0} \neq 0$ y $a^{1} \neq 0$, donde además, tenemos dos sistemas coordenados
+	\[ [a^{0},\dots,a^{n}] \xmapsto{\phi_{0}} \left( \frac{a^{1}}{a^{0}}, \frac{a^{2}}{a^{0}},\dots, \frac{a^{n}}{a^{0}} \right) \]
+
+	\[ [a^{0},\dots,a^{n}] \xmapsto{\phi_{1}} \left( \frac{a^{0}}{a^{1}}, \frac{a^{2}}{a^{1}},\dots, \frac{a^{n}}{a^{1}} \right). \]
+	Nos referimos a las funciones coordenadas en $U_{0}$ por $x^{1},\dots, x^{n}$ y en $U_{1}$ por $y^{1},\dots,y^{n}$. En $U_{0}$,
+	\[ x^{i} = \frac{a^{i}}{a^{0}}, \quad i = 1,\dots,n, \]
+	y en $U_{1}$,
+	\[ y^{1} = \frac{a^{0}}{a^{1}},\quad y^{i} = \frac{a^{i}}{a^{1}}, \quad i = 2,\dots,n. \]
+	Luego, en $U_{0} \cap U_{1}$,
+	\[ y^{1} = \frac{1}{x^{1}}, \quad y^{i} = \frac{x^{i}}{x^{1}}, \quad i = 2,\dots, n, \]
+	por lo que
+	\[ (\phi_{1} \circ \phi_{0}^{-1})(x) = \left( \frac{1}{x^{1}}, \frac{x^{2}}{x^{1}}, \frac{x^{3}}{x^{1}},\dots, \frac{x^{n}}{x^{1}} \right). \]
+	Esta función es $C^{\infty}$, dado que $x^{1} \neq 0$ en $\phi_{0}(U_{0} \cap U_{1})$. Este mismo procedimiento se puede aplicar a cada $U_{i} \cap U_{j}$. Por lo tanto, la colección $\{ (U_{i}, \phi_{i}) \}$ es un atlas para $\R P^{n}$. Por lo tanto, $\R P^{n}$ es una variedad diferenciable.
 \end{proof}
 
 \subsection{Mapas entre variedades}
@@ -187,7 +210,7 @@ Veamos entonces dos cosas importantes relacionadas a las derivada parciales.
 	la $i$-ésima componente de $F$ en la carta $(V,\psi)$. Luego, la matriz $[\partial F^{i} \slash \partial x^{j}]$ es llamada la \textbf{matriz Jacobiana} de $F$, relativa a las cartas $(U,\phi)$ y $(V,\psi)$.
 \end{definition}
 
-\begin{example}[Matrix Jacobiana de un mapa de transición]
+\begin{example}[Matrix Jacobiana de un mapa de transición]\label{Matriz Jacobiana de Mapa de transición}
 	Sean $(U,\phi) = (U,x^{1},\dots,x^{n})$ y $(V,\psi) = (V,y^{1},\dots,y^{n})$ cartas de una variedad $M$ que coinciden en algún abierto no vacío. El mapa de transición $\psi \circ \phi^{-1} \colon \phi(U \cap V) \to \psi(U \cap V)$ es un difeomorfismo de conjuntos abiertos en $\R^{n}$. La matriz Jacobiana de $\psi \circ \phi^{-1}$ en el punto $\phi(p)$ es la matriz $[\partial y^{i} \slash \partial x^{j}]$.
 \end{example}
 \begin{proof}
@@ -308,7 +331,7 @@ Por último, gracias al diferencial, podemos definir las inmersiones. Esto será
 Podemos pensar las inmersiones como si estuviesemos pidiendo que todos los espacios tangentes en $N$ sobreviven en toda dimensión, como subespacio vectorial de los tangentes, asociados por $F$, en $M$. Notar que no estamos pidiendo que el mapa $F$ sea inyectivo, por lo que es posible que, bajo este mapa, dos espacios tangetes sobre $N$ se terminen identificando, en el mismo punto, como el mismo espacio tangente.
 
 \begin{example}
-	Podemos construir una inmersión del plano proyectivo real sobre $\R^{3}$.
+	Podemos construir una inmersión del plano proyectivo real sobre $\R^{3}$. Ver figura \ref{fig:InmersionProyectivo}.
 	\begin{figure}[htp]
 		\centering
 		\includegraphics[width=11cm]{beamer_0/contenido/InmersionProyectivo.png}
@@ -352,7 +375,7 @@ Por proposición \ref{Base para el Espacio Tangente}, para un punto $p \in U$, t
 Claramente, los coeficientes $c^{i} = c^{i}(v)$ dependen de $v$, por lo que son funciones en $\mathbf{T}U$. Sea $\overline{x}^{i} = x^{i} \circ \pi$ y definamos $\tilde{\phi} \colon \mathbf{T}M \to \phi(U) \times \R^{n}$ por
 \[ (p,v) \mapsto (x^{1}(p), \dots, x^{n}(p), c^{1}(v),\dots,c^{n}(v)) = (\overline{x}^{1},\dots,\overline{x}^{n},c^{1},\dots,c^{n})(v). \]
 Luego, $\tilde{\phi}$ tiene inversa
-\[ (\phi(p), c^{1},\dots,c^{n}) \mapsto \sum_{i=1}^{n} c^{i} \frac{\partial}{\partial x^{i}} \bigg|_{p}, \]
+\[ (\phi(p), c^{1},\dots,c^{n}) \mapsto \left( p, \sum_{i=1}^{n} c^{i} \frac{\partial}{\partial x^{i}} \bigg|_{p} \right), \]
 por lo que es una biyección. Utilizaremos este mapa $\tilde{\phi}$ para transportar la topología de $\phi(U) \times \R^{n}$ hacia $\mathbf{T}U$. En efecto, un conjunto $A$ en $\mathbf{T}U$ es abierto si y solo si $\tilde{\phi}(A)$ es abierto en $\phi(U) \times \R^{n}$ con la topología estándar inducida como subconjunto de $\R^{2n}$. \par
 
 Sea $\mathscr{B}$ la colección de todos los abiertos de $\mathbf{T}U_{\alpha}$, donde $U_{\alpha}$ son los abiertos coordenados de la estructura diferenciable en $M$:
@@ -369,5 +392,18 @@ Otros resultados que no probaremos, pero que son necesarios de enunciar, son los
 	El fibrado tangente $\mathbf{T}M$ de una variedad $M$ es Hausdorff.
 \end{lemma}
 
-Con ello, lo único que nos falta para ver que $\mathbf{T}M$ es efectivamente una variedad, es construir su estructura diferenciable. En particular, mostraremos que si $\{ (U_{\alpha}, \phi_{\alpha}) \}$ es un atlas para $M$, entonces $\{ (\mathbf{T}U_{\alpha}, \tilde{\phi}_{\alpha} \}$ es un atlas para $\mathbf{T}M$. Claramente, $\mathbf{T}M = \bigcup_{\alpha} \mathbf{T} U_{\alpha}$, por lo que solo nos falta mostrar que, en $(\mathbf{T}U_{\alpha}) \cap (\mathbf{T}U_{\beta})$, los mapas $\tilde{\phi}_{\alpha}$ y $\tilde{\phi}_{\beta}$ son compatibles.
+Con ello, lo único que nos falta para ver que $\mathbf{T}M$ es efectivamente una variedad, es construir su estructura diferenciable. En particular, mostraremos que si $\{ (U_{\alpha}, \phi_{\alpha}) \}$ es un atlas para $M$, entonces $\{ (\mathbf{T}U_{\alpha}, \tilde{\phi}_{\alpha} \}$ es un atlas para $\mathbf{T}M$. Claramente, $\mathbf{T}M = \bigcup_{\alpha} \mathbf{T} U_{\alpha}$, por lo que solo nos falta mostrar que, en $(\mathbf{T}U_{\alpha}) \cap (\mathbf{T}U_{\beta})$, los mapas $\tilde{\phi}_{\alpha}$ y $\tilde{\phi}_{\beta}$ son compatibles. \par
 
+Recordemos que para dos cartas $(U, x^{1}, \dots, x^{n})$, $(V, y^{1},\dots,y^{n})$ en $M$, si $p \in U \cap V$, tenemos dos bases para el espacio tangente $T_{p}M$: $\{ \partial \slash \partial x^{j} \}_{j=1}^{n}$ y $\{ \partial \slash \partial y^{i} \}_{i=1}^{n}$. Por lo tanto, tenemos dos descripciones para un vector $v \in T_{p}M$,
+\[ v = \sum_{j=1}^{n} a^{j} \frac{\partial}{\partial x^{j}} \bigg|_{p} = \sum_{i=1}^{n} b^{i} \frac{\partial}{\partial y^{i}} \bigg|_{p}. \]
+Si aplicamos $x^{k}$ a ambos lados, obtenemos
+\[ a^{k} = \left( \sum_{j} a^{j} \frac{\partial}{\partial x^{j}} \right) x^{k} = \left( \sum_{i} b^{i} \frac{\partial}{\partial y^{i}} \right) x^{k} = \sum_{i} b^{i} \frac{\partial x^{k}}{\partial y^{i}}. \]
+Similarmente, aplicando $y^{k}$ en la misma ecuación, obtenemos
+\[ b^{k} = \sum_{j} a^{j} \frac{\partial y^{k}}{\partial x^{j}}. \]
+Ahora, volviendo al atlas $\{ (U_{\alpha}, \phi_{\alpha}) \}$, escribimos $U_{\alpha \beta} = U_{\alpha} \cap U_{\beta},\, \phi_{\alpha} = (x^{1},\dots,x^{n})$ y $\phi_{\beta} = (y^{1},\dots,y^{n})$. Entonces,
+\[ \tilde{\phi}_{\beta} \circ \tilde{\phi}_{\alpha}^{-1} \colon \phi_{\alpha}(U_{\alpha\beta}) \times \R^{n} \to \phi_{\beta}(U_{\alpha\beta}) \times \R^{n}, \]
+está dado por
+\[ (\phi_{\alpha}(p), a^{1},\dots,a^{n}) \mapsto \left( p, \sum_{j} a^{j} \frac{\partial}{\partial x^{j}} \bigg|_{p} \right) \mapsto ((\phi_{\beta} \circ \phi_{\alpha}^{-1})(\phi_{\alpha}(p)), b^{1},\dots,b^{n}). \]
+Luego, si recordamos la cuenta hecha en el ejemplo donde calculamos la \fullref{Matriz Jacobiana de Mapa de transición}, entonces
+\[ b^{i} = \sum_{j} a^{j} \frac{\partial y^{i}}{\partial x^{j}}(p) = \sum_{j} a^{j} \frac{\partial (\phi_{\beta} \circ \phi_{\alpha}^{-1})^{i}}{\partial r^{j}}(\phi_{\alpha}(p)). \]
+Por definición de atlas, $\phi_{\beta} \circ \phi_{\alpha}^{-1}$ es $C^{\infty}$, por lo que $\tilde{\phi}_{\beta} \circ \tilde{\phi}_{\alpha}^{-1}$ es $C^{\infty}$. En conclusión, $\mathbf{T}M$ es una variedad diferenciable, con atlas $\{ (\mathbf{T}U_{\alpha}, \tilde{\phi}_{\alpha}) \}$.

@@ -74,11 +74,11 @@ el encaje sobre la diagonal. El fibrado inducido $\Delta^{*}(\xi_{1} \times \xi_
 	Consideremos dos fibrados $\xi$ y $\eta$ sobre el mismo espacio base, con $E(\xi) \subset E(\eta)$. Decimos que $\xi$ es un \textbf{sub-fibrado} de $\eta$ si cada fibra $F_{b}(\xi)$ es un subespacio vectorial del correspondiente fibrado $F_{b}(\eta)$. En tal caso escribimos $\xi \subset \eta$.
 \end{definition}
 
-\begin{lemma}
+\begin{proposition}\label{Fibras que se descomponen en suma de fibras}
 	Sean $\xi_{1}$ y $\xi_{2}$ sub-fibrados de $\eta$, tales que cada espacio vectorial $F_{b}(\eta)$ es igual a la suma directa de espacios vectoriales $F_{b}(\xi_{1}) \oplus F_{b}(\xi_{2})$. Entones, $\eta$ es isomorfo a la suma de Whitney $\xi_{1} \oplus \xi_{2}$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Definamos $f \colon E(\xi_{1} \oplus \xi_{2}) \to E(\eta)$ por $f(b,e_{1},e_{1}) = e_{1} + e_{2}$. Esta función es claramente continua, y por hipótesis, se restringe a un isomorfismo lineal entre fibras. Por lo tanto, por la proposición \ref{Herramienta para demostrar teorema}, tenemos que $f$ es un isomorfismo de fibrados.
 \end{proof}
 
 \subsection{Complementos Ortogonales}
@@ -95,7 +95,7 @@ Sea $\eta$ un fibrado vectorial Euclidiano. Definimos $F_{b}(\xi^{\perp})$ como 
 	$E(\xi^{\perp})$ es el espacio total de un sub-fibrado $\xi^{\perp} \subset \eta$. Aún más, $\eta$ es isomorfo a la suma de Whitney $\xi \oplus \xi^{\perp}$.
 \end{theorem}
 \begin{proof}
-	...
+	Para ver que $\xi^{\perp}$ satisface la condición de trivialización local, ver Milnor-Stasheff \cite[Teorema 3.3]{ClasesCaracteristicas}. Por otro lado, que $\eta \cong \xi \oplus \xi^{\perp}$, viene de la proposición \ref{Fibras que se descomponen en suma de fibras}, pues claramente cada $F_{b}(\eta)$ es la suma directa de los subespacios $F_{b}(\xi)$ y $F_{b}(\xi^{\perp})$.
 \end{proof}
 
 \subsection{El Funtor $\Hom$}
@@ -135,11 +135,11 @@ Si bien en el contexto de este informe no estamos completamente interesados en l
 
 En particular, recordemos que $\Hom(V,W)$ es el espacio vectorial de todas las transformaciones lineales entre $V$ y $W$. En efecto, $\Hom : \Vect_{\R} \times \Vect_{\R} \to \Vect_{\R}$ es un funtor continuo, por lo que podemos construir nuevos fibrados vectoriales, y lo denotaremos por $\Hom(\xi_{1},\xi_{2})$. Notemos que, en este caso, cada fibra representará el espacio de transformaciones lineales entre las fibras $F_{b}(\xi_{1})$ y $F_{b}(\xi_{2})$. \par
 
-Una herramienta que nos será de utilidad durante en una sección próxima es el siguiente lemma.
+Una herramienta que nos será de utilidad durante en una sección próxima es la siguiente.
 
-\begin{lemma}
+\begin{proposition}
 	Si un fibrado vectorial $\xi$ posee una métrica Euclidiana, entonces $\xi$ es isomorfo al fibrado $\Hom(\xi, \varepsilon^{1})$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Notemos que las fibras en $\Hom(\xi,\varepsilon^{1})$ son exactamente los duales de las fibras de $\xi$. Cuando trabajamos en espacios Euclídeos, tenemos un isomorfismo $\varphi \colon V \to \Hom(V,\R)$ entre un espacio vectorial $V$ y su dual, dado por $\varphi(v) = \alpha_{v}$, donde $\alpha_{v}(w) = \langle v, w \rangle$. Definamos entonces, una función $f \colon E(\xi) \to E(\Hom(\xi, \varepsilon^{1}))$, donde $f(b,v) = (b, \alpha_{v}) = (b, \langle v, \cdot \rangle)$. La función es continua, puesto que el producto interno es continuo, y por el comentario anterior, claramente se restringe a un isomorfismo entre fibras. Por proposición \ref{Herramienta para demostrar teorema}, es un isomorfismo de fibrados.
 \end{proof}

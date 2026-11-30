@@ -2,9 +2,9 @@
 \section{Cohomología}
 
 
-Durante esta sección, introduciremos las definiciones y resultados relacionados a cohomología que más nos interesarán para la siguiente sección. Optamos por definir todo en términos de cohomología singular, puesto que permite que la exposición sea más fluida, sin tener que recurrir a mucha teoría extra para que todo haga sentido. Nos basamos principalmente en Hatcher \cite[\S 2]{HatcherAlgTop} y en Milnor-Stasheff \cite[Apéndice A.1]{ClasesCaracteristicas}. \par
+Durante esta sección, introduciremos las definiciones y resultados relacionados a cohomología que más nos interesarán para la siguiente sección. Optamos por definir todo en términos de cohomología singular, puesto que permite que la exposición sea más fluida, sin tener que recurrir a mucha teoría extra para que todo haga sentido. Nos basamos principalmente en Hatcher \cite[\S 2]{HatcherAlgTop} y en Milnor-Stasheff \cite[Apéndice A.1]{ClasesCaracteristicas} para ello. \par
 Si bien esta es nos da una ventaja expositiva, el acercamiento singular no permite hacer cálculos sobre espacios particulares de manera agradable. En su contraparte, asumiremos el isomorfismo con otras teorías de cohomología que sí permiten hacer cálculos interesantes.
-Además, durante este informe, nos importará principalmente hablar de cohomología con coeficientes en $\Z \slash 2\Z$ o en $\Z$. Por esta razón, siempre considerar que al mencionar $G$, nos estamos refiriendo en realidad a estos dos espacios. Ahora bien, esta construcción sirve para cualquier anillo $\R$ que queramos.
+Además, durante este informe, nos importará principalmente hablar de cohomología con coeficientes en $\Z \slash 2\Z$. Si bien la construcción inicial de la cohomología será para cualquier anillo $R$, al dar ejemplos, nos restringiremos a $\Z \slash 2\Z$.
 
 \subsection{Cohomología Singular}
 
@@ -24,6 +24,13 @@ Además, durante este informe, nos importará principalmente hablar de cohomolog
 	Con ello, el \textbf{complejo de cocadenas} $\{ C^{\bullet}, \delta^{\bullet} \}$ lo definimos mediante la dualización de un complejo de cadenas como el anterior, bajo un anillo $R$. Es decir, es una cadena de la forma
 	\[ \cdots \xleftarrow{\delta^{n+1}} C^{n+1} \xleftarrow{\delta^{n}} C^{n} \xleftarrow{\delta^{n-1}} C^{n-1} \leftarrow \cdots \leftarrow C^{1} \xleftarrow{\delta^{0}} C^{0} \leftarrow 0, \]
 	donde $C^{i} := \Hom(C_{i}, R)$ y $\delta^{i} := \partial_{i}^{*}$. Acá, es claro que $\delta^{n+1} \delta^{n} = 0$ para cada $n$, dado que ya se sabe que $\partial_{n} \partial_{n+1} = 0$. A estos mapas $\delta^{i}$ los llamamos \textbf{mapas de co-borde}.
+\end{definition}
+
+\begin{definition}
+	Dados dos complejos de cadenas $\{ C_{\bullet}, \partial_{\bullet}^{C} \}$ y $\{ D_{\bullet}, \partial_{\bullet}^{D} \}$, un \textbf{morfismo de cadenas} $f \colon C_{\bullet} \to D_{\bullet}$ es una colección de homomorfismos 
+	\[ f_{n} \colon C_{n} \to D_{n}, \]
+	tales que, para todo $n \in \N$, se cumple que 
+	\[ \partial_{n}^{D} \circ f_{n} = f_{n-1} \circ \partial_{n}^{C}. \]
 \end{definition}
 
 \begin{definition}
@@ -47,26 +54,108 @@ Además, durante este informe, nos importará principalmente hablar de cohomolog
 	Los elementos en $\ker \delta$ son llamados \textbf{co-ciclos} y los elementos en $\im \delta$ son llamados \textbf{co-fronteras}.
 \end{definition}
 
+\begin{example}[Cohomología de un punto]
+	Utilizamos cohomología simplicial para hacer el cáculo. En efecto, notar que $C_{0}(\{ * \})$ está generado por un vértice, y $C_{n}(\{ * \}) = 0$ para todo $n > 0$. Luego, $C^{0}(\{ * \}, \Z \slash 2 \Z) = \Hom(C_{0}(\{ * \}); \Z \slash 2\Z) \cong \Z \slash 2\Z$ y $C^{n}(\{ * \}, \Z \slash 2 \Z) = 0$ para todo $n > 0$. Por lo tanto,
+	\begin{align*}
+		H^{k}(\{ * \}, \Z \slash 2\Z) = \begin{cases}
+			\Z \slash 2\Z \quad & \text{si } k=0 \\
+			0 & \text{si } k > 0
+		\end{cases} 
+	\end{align*}
+\end{example}
+
 El siguiente teorema nos permite afirmar que $H^{n}(C;G)$ está completamente determinado por $G$ y por los grupos de homología $H_{n}(C)$.
 
 \begin{theorem}[de Coeficientes Universales]
-	Dado un complejo de cadenas $\{ C_{\bullet}, \partial_{\bullet} \}$, sus grupos de cohomología $H^{n}(C;\Z)$ están determinados por sequencias exactas cortas que se escinden:
-	\[ 0 \to \Ext(H_{n-1}(C), \Z) \to H^{n}(C; \Z) \xrightarrow{h} \Hom(H_{n}(C), \Z) \to 0. \]
+	Dado un complejo de cadenas $\{ C_{\bullet}, \partial_{\bullet} \}$, sus grupos de cohomología $H^{n}(C;\Z \slash 2\Z)$ están determinados por sequencias exactas cortas que se escinden:
+	\[ 0 \to \Ext(H_{n-1}(C), \Z \slash 2 \Z) \to H^{n}(C; \Z \slash 2\Z) \xrightarrow{h} \Hom(H_{n}(C), \Z \slash 2 \Z) \to 0. \]
 \end{theorem}
 
-No es de nuestro interés saber qué es exactamente $\Ext(H,G)$, pero las siguientes propiedades son útiles para calcular los grupos de cohomología a partir de los de homología. Acá, $H$ es un grupo finitamente generado.
+No es de nuestro interés saber qué es exactamente $\Ext(H,G)$, pero las siguientes propiedades son útiles para calcular los grupos de cohomología a partir de los de homología.
 \begin{itemize}
-	\item $\Ext(H \oplus H', \Z) = \Ext(H,\Z) \oplus \Ext(H',\Z)$.
+	\item $\Ext(0, \Z \slash 2 \Z) = 0$.
 
-	\item $\Ext(H,G) = 0$ si $H$ es libre.
+	\item $\Ext(\Z, \Z \slash 2\Z) = 0$.
 
-	\item $\Ext(\Z \slash n\Z, \Z) \cong \Z \slash n\Z$.
+	\item $\Ext(\Z \slash 2 \Z, \Z \slash 2 \Z) \cong \Z \slash 2\Z$.
 \end{itemize}
+
+\begin{example}[Esferas]
+	Sabemos que la homología de $S^{n}$ está dada por
+	\begin{align*}
+		H_{k}(S^{n}) = \begin{cases}
+			\Z \quad & \text{si } k = 0, n \\
+			0 & \text{si } k \neq 0, n;
+		\end{cases}
+	\end{align*}
+	dado que es conexa y orientable para todo $n$. Ahora, notar que $\Ext(\Z, \Z \slash 2\Z) = 0$, $\Ext(0, \Z \slash 2\Z) = 0$ y $\Hom(\Z, \Z \slash 2 \Z) \cong \Z \slash 2\Z$. Por lo tanto,
+	\begin{align*}
+		H^{k}(S^{n}; \Z \slash 2 \Z) = \begin{cases}
+			\Z \slash 2\Z \quad & \text{si } k = 0,n \\
+			0 & \text{si } k \neq 0,n.
+		\end{cases}
+	\end{align*}
+\end{example}
+
+\begin{example}
+	Calcular la homología de $\R P^{n}$ requiere de trabajo que no va al caso de este informe, por lo que simplemente la asumimos:
+	\[ H_{k}(\R P^{n}) = \begin{cases}
+		\Z & \text{si } k = 0 \\
+		\Z \slash 2\Z \quad & \text{si } k \text{ es impar con } 0 < k < n \\
+		0 & \text{si } k \text{ es par con } 0 < k < n \\
+		\Z & \text{si } k = n, \text{ con $n$ impar} \\
+		0 & \text{ si } k = n, \text{ con $n$ par}.
+	\end{cases} \]
+	Notar que su homología en dimensión $n$ depende de si $n$ es par o impar. Luego, su cohomología es
+	\[ H^{k}(\R P^{n}; \Z \slash 2\Z) = \begin{cases}
+		\Z \slash 2\Z \quad & \text{si } 0 \leq k \leq n \\
+		0 & \text{si } k > n.
+	\end{cases} \]
+\end{example}
 
 \subsection{Mapas Inducidos en Cohomología Singular}
 
 Sean $C_{\bullet}(X), C_{\bullet}(Y)$ complejos de cadenas asociados a los espacios $X$ e $Y$. Recordemos que un mapa continuo $f \colon X \to Y$ induce un mapa de cadenas $f_{\#} \colon C_{\bullet}(X) \to C_{\bullet}(Y)$, que sobre los generadores $\sigma \colon \Delta^{n} \to X$ se define por $f_{\#}(\sigma) = f \circ \sigma \colon \Delta^{n} \to Y$, y se extiende linealmente a todas las cadenas singulares. Este mapa inducido conmuta con los mapas de borde; es decir, $\partial(f \circ \sigma) = f_{\#}(\partial \sigma)$, por lo que desciende a un homomorfismo entre grupos de homología. \par
-Similarmente, podemos hacer esto para cohomología.
+Similarmente, podemos hacer esto para cohomología. En efecto, sea $\varphi \in C^{n}(Y; R) = \Hom(C_{n}(Y), R)$ una $n$-cocadena. Definimos el \textbf{pullback} $f^{\#} \colon C^{n}(Y;R) \to C^{n}(X;R)$ mediante una precomposición
+\[ (f^{\#}\varphi)(\sigma) = \varphi(f_{\#}(\sigma)) = \varphi(f \circ \sigma), \]
+para todo $n$-simplice singular $\sigma$ en $X$
+
+\begin{proposition}
+	El operador de coborde $\delta$ conmuta con $f^{\#}$.
+\end{proposition}
+\begin{proof}
+	Sea $f \colon X \to Y$. Notar que, si $\varphi \in C^{n}(Y; R)$, entonces
+	\begin{align*}
+		\langle \delta \circ f^{\#}(\varphi), \sigma \rangle = \langle f^{\#} \varphi, \partial \sigma \rangle = \langle \varphi, f_{\#}(\partial \sigma) \rangle = \langle \varphi, \partial(f_{\#} \sigma) \rangle = \langle f^{\#} \circ \delta (\varphi), \sigma \rangle,
+	\end{align*}
+	para todo $(n+1)$-simplice singular $\sigma$ en $X$.
+\end{proof}
+
+Es decir, $f^{\#}$ desciende a un mapa entre grupos de cohomología $f^{*} \colon H^{*}(Y; R) \to H^{*}(X; R)$. Por lo tanto, por cada mapa continuo $f \colon X \to Y$, tenemos un homomorfismo inducido en cohomología $f^{*}$ que invierte el orden de las flechas. Podemos ver esta opertación como un funtor contravariante; es decir, tal que cumple
+\begin{itemize}
+	\item Si $\id_{X} \colon X \to X$ es la identidad, entonces $(\id_{X})^{*} = \id_{H^{n}(X;R)}$.
+
+	\item Si $f \colon X \to Y$ y $g \colon Y \to Z$ son continuas, entonces $(g \circ f)^{*} = f^{*} \circ g^{*}$.
+\end{itemize}
+
+Otra propiedad fundamental de este mapa inducido, que tampoco probaremos, es su invarianza homotópica.
+
+\begin{lemma}
+	Si $f,g \colon X \to Y$ son funciones continuas homotópicas $(f \simeq g$), entonces inducen el mismo homomorfismo en cohomología $f^{*} = g^{*}$.
+\end{lemma}
+
+\begin{corollary}
+	Si $X \sim Y$ homotópicamente equivalentes, entonces existe un isomorfismo entre sus cohomologías.
+\end{corollary}
+\begin{proof}
+	Como son homotópicamente equivalentes, existen homotopías $f \colon X \to Y$ y $g \colon Y \to X$, tales que
+	\[ g \circ f \simeq \id_{X}, \quad f \circ g \simeq \id_{Y}. \]
+	Luego, por funtorialidad,
+	\[ f^{*} \circ g^{*} = (g \circ f)^{*} = (\id_{X})^{*} = \id_{H^{n}(X;R)}, \]
+	y similarmente
+	\[ g^{*} \circ f^{*} = (f \circ g)^{*} = (\id_{Y})^{*} = \id_{H^{n}(Y;R)}. \]
+	Por lo tanto, $g^{*} \colon H^{n}(X;R) \to H^{n}(Y;R)$ y $f^{*} \colon H^{n}(Y;R) \to H^{n}(X;R)$ son inversas, por lo que tenemos un isomorfismo entre grupos de cohomología.
+\end{proof}
 
 \subsection{Producto Cup}
 
@@ -139,4 +228,26 @@ Con ello, tenemos lo necesario para describir la estructura de anillo de los gru
 	Sea $H^{*}(X;R)$ la suma directa de los grupos de cohomología, $\bigoplus_{i \geq 0} H^{i}(X;R)$. El producto cup hace que este grupo sea un anillo graduado con unidad. Lo llamamos el \textbf{anillo de cohomología} de $X$ con coeficientes en $R$.
 \end{definition}
 
-Además, podemos notar que con el teorema anterior, es claro que los mapas continuos inducen homomorfismos de anillos graduados. Junto con esto, una equivalencia homotópica induce un isomorfismo de anillos graduados. Es decir, el anillo de cohomología es un invariante homotópico.
+Antes que nada, notemos que cuando trabajamos con coeficientes en $\Z \slash 2\Z$, los grupos de cohomología son espacios vectoriales, por lo que al hacer la suma directa de estos espacios, obtenemos que el anillo de cohomología también es un espacio vectorial. \par
+Además, podemos notar que con el teorema anterior, es claro que los mapas continuos inducen homomorfismos de anillos graduados. Junto con esto, una equivalencia homotópica induce un isomorfismo de anillos graduados. Es decir, el anillo de cohomología es un invariante homotópico. \par
+Procedemos a dar ejemplos de anillos de cohomología con coeficientes en $\Z \slash 2\Z$.
+
+\begin{example}
+	El anillo de cohomología de un punto es
+	\[ H^{*}(\{ * \}; \Z \slash 2 \Z) = \Z \slash 2\Z. \]
+	Esto es facil de ver, puesto que solo tenemos un elemento no nulo al mirar todas las cohomologías, y es la unidad en $H^{0}(\{ * \}; \Z \slash 2 \Z) \cong \Z \slash 2\Z$. Dado que hacer producto cup consigo mismo solo lo mantiene en $H^{0}$, la estructura de anillo es clara.
+\end{example}
+
+\begin{example}
+	En el caso de la esfera $S^{n}$, recordar que sus cohomologías son $\Z \slash 2 \Z$ en dimensiones $0$ y $n$, y cero en toda otra dimensión. Luego, solo debemos entender el producto en $H^{n}(S^{n}; \Z \slash 2 \Z)$, puesto que multiplicar con el elemento en $H^{0}(S^{n}; \Z \slash 2\Z)$, es simplemente multiplicar por la unidad. Pero notar que si $x \in H^{n}(S^{n}; \Z \slash 2\Z)$ no nulo, entonces $x \smile x \in H^{2n}(S^{n}; \Z \slash 2\Z) = 0$. Es decir, $x^{2} = 0$, por lo que
+	\[ H^{*}(S^{n}; \Z \slash 2 \Z) \cong (\Z \slash 2\Z)[x] \slash (x^{2}), \quad x \in H^{n}(S^{n}; \Z \slash 2\Z). \]
+\end{example}
+
+\begin{example}
+	El caso de los espacios proyectivos $\R P^{n}$ se requieren técnicas que, por temas de extensión, no veremos. Para ver una demostración de su estructura de anillo, referirse a Hatcher \cite{HatcherAlgTop}. Ahora bien, es un ejemplo que nos será de mucha utilidad en la próxima sección, por lo que lo asumimos en lo que resta de informe:
+	\[ H^{*}(\R P^{n}; \Z \slash 2 \Z) \cong (\Z \slash 2 \Z)[a] \slash (a^{n+1}), \quad a \in H^{1}(\R P^{n}; \Z \slash 2 \Z). \]
+\end{example}
+
+Notemos que en cada uno de estos ejemplos, los anillos son en realidad, anillos de polinomios cocientados por una relación sobre sus generadores. Otro ejemplo de ello, es el del $n$-toro $T^{n} = (S^{1})^{n}$, que tiene por anillo de cohomología:
+\[ H^{*}(T^{n}; \Z \slash 2\Z) \cong (\Z \slash 2\Z)[x_{1},\dots,x_{n}] \slash (x_{1}^{2},\dots,x_{n}^{2}), \quad x^{i} \in H^{1}(T^{n}; \Z \slash 2\Z). \]
+De cualquier manera, pasando hacia la próxima sección, los únicos ejemplos de anillos de cohomología que nos importarán serán los del punto, la $n$-esfera y los espacios proyectivos.

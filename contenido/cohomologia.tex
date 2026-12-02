@@ -3,7 +3,7 @@
 
 
 Durante esta sección, introduciremos las definiciones y resultados relacionados a cohomología que más nos interesarán para la siguiente sección. Optamos por definir todo en términos de cohomología singular, puesto que permite que la exposición sea más fluida, sin tener que recurrir a mucha teoría extra para que todo haga sentido. Nos basamos principalmente en Hatcher \cite[\S 2]{HatcherAlgTop} y en Milnor-Stasheff \cite[Apéndice A.1]{ClasesCaracteristicas} para ello. \par
-Si bien esta es nos da una ventaja expositiva, el acercamiento singular no permite hacer cálculos sobre espacios particulares de manera agradable. En su contraparte, asumiremos el isomorfismo con otras teorías de cohomología que sí permiten hacer cálculos interesantes.
+%Si bien esta es nos da una ventaja expositiva, el acercamiento singular no permite hacer cálculos sobre espacios particulares de manera agradable. En su contraparte, asumiremos el isomorfismo con otras teorías de cohomología que sí permiten hacer cálculos interesantes.
 Además, durante este informe, nos importará principalmente hablar de cohomología con coeficientes en $\Z \slash 2\Z$. Si bien la construcción inicial de la cohomología será para cualquier anillo $R$, al dar ejemplos, nos restringiremos a $\Z \slash 2\Z$.
 
 \subsection{Cohomología Singular}
@@ -34,10 +34,10 @@ Además, durante este informe, nos importará principalmente hablar de cohomolog
 \end{definition}
 
 \begin{definition}
-	Para cada $n \geq 0$, definimos el \textbf{grupo de cadenas singulares} $C_{n}(X; \Z)$ como el grupo abeliano libre con un generador $[\sigma]$ por cada $n$-simplejo singular $\sigma$ en $X$. Para $n < 0$, el grupo $C_{n}(X)$ es cero. Además, definimos el \textbf{mapa de borde}
+	Para cada $n \geq 0$, definimos el \textbf{grupo de cadenas singulares} $C_{n}(X; \Z)$ como el grupo abeliano libre que tiene por base el conjunto de $n$-simplejos singulares en $X$. Para $n < 0$, el grupo $C_{n}(X)$ es cero. Además, definimos el \textbf{mapa de borde}
 	\[ \partial_{n} \colon C_{n}(X) \to C_{n-1}(X) \]
 	por la siguiente fórmula
-	\[ \partial_{n}[\sigma] = \sum_{i=0}^{n} (-1)^{i}[\sigma \circ \phi_{i}]. \]
+	\[ \partial_{n}\sigma = \sum_{i=0}^{n} (-1)^{i}(\sigma \circ \phi_{i}). \]
 	La identidad $\partial \circ \partial = 0$ es fácil de verificar. Con ello, hemos formado un complejo de cadenas $\{ C_{\bullet}(X), \partial_{\bullet} \}$ asociado al espacio $X$.
 	Luego, definimos el \textbf{$n$-ésimo grupo de homología singular} con coeficientes en $\Z$ como el cociente $\ker \partial \slash \im \partial$ en $C_{n}(X)$, sobre el complejo de cadenas
 	\[ \cdots \to C_{n+1}(X) \xrightarrow{\partial} C_{n}(X) \xrightarrow{\partial} C_{n-1}(X) \to \cdots \to C_{0}(X) \to 0. \]
@@ -47,8 +47,8 @@ Además, durante este informe, nos importará principalmente hablar de cohomolog
 \begin{definition}
 	El \textbf{grupo de cocadenas} $C^{n}(X;R)$ se define por $\Hom(C_{n}(X); R)$, que consiste de todos los mapas $\Z$-lineales desde $C_{n}(X)$ a $R$. El valor dado por evaluar una cadena $\gamma \in C_{n}(X)$ en una cocadena $c \in C^{n}(X;R)$ será denotado por 
 	\[ \langle c,\gamma \rangle \in \Z. \]
-	El \textbf{mapa de co-borde} $\delta \colon C^{n}(X;R) \to C^{n+1}(X;R)$ es el dual $\partial^{*}$, por lo que para una cocadena $\phi \in C^{n}(X;R)$, su co-borde $\delta \phi$ es la composición $C_{n+1}(X) \xrightarrow{\partial} C_{n}(X) \xrightarrow{\phi} \Z$. Esto significa que para un $(n+1)$-simplejo singular $\sigma \colon \Delta^{n+1} \to X$, tenemos
-	\[ \langle \delta \phi, \sigma \rangle = \langle \phi, \partial [\sigma] \rangle = \sum_{i} (-1)^{i} \langle \phi, [\sigma \circ \phi_{i}] \rangle. \]
+	El \textbf{mapa de co-borde} $\delta \colon C^{n}(X;R) \to C^{n+1}(X;R)$ es el dual $\partial^{*}$, por lo que para una cocadena $c \in C^{n}(X;R)$, su co-borde $\delta c$ es la composición $C_{n+1}(X) \xrightarrow{\partial} C_{n}(X) \xrightarrow{c} \Z$. Esto significa que para un $(n+1)$-simplejo singular $\sigma \colon \Delta^{n+1} \to X$, tenemos
+	\[ \langle \delta c, \sigma \rangle = \langle c, \partial \sigma \rangle = \sum_{i} (-1)^{i} \langle c, \sigma \circ \phi_{i} \rangle. \]
 	Es automático que $\delta^{2} = 0$, puesto que $\partial^{2} = 0$. Luego, definimos el \textbf{$n$-ésimo grupo de cohomología singular} con coeficientes en $R$ como el cociente $\ker \delta \slash \im \delta$ en $C^{n}(X;R)$ sobre el complejo de cocadenas
 	\[ \cdots \leftarrow C^{n+1}(X;R) \xleftarrow{\delta} C^{n}(X;R) \xleftarrow{\delta} C^{n-1}(X;R) \leftarrow \cdots \leftarrow C^{0}(X;R) \leftarrow 0. \]
 	Los elementos en $\ker \delta$ son llamados \textbf{co-ciclos} y los elementos en $\im \delta$ son llamados \textbf{co-fronteras}.
@@ -174,8 +174,8 @@ En primer lugar, definiremos una operación a nivel de co-cadenas. Luego veremos
 	Podemos definir una operación
 	\[ C^{p}(X;R) \times C^{q}(X;R) \xrightarrow{\smile} C^{p+q}(X;R) \]
 	bajo la siguiente fórmula
-	\[ \langle \varphi \smile \psi, [\sigma] \rangle = \langle \varphi, [\sigma \circ \alpha_{p}] \rangle \cdot \langle \psi, [\sigma \circ \beta_{q}] \rangle. \]
-	Notar que la fórmula determina sus valores en $R$, por lo que generalmente escribiremos $\varphi \smile \psi$ que efectivamente representará un elemento en $\C^{p+q}(X;R)$. Esta operación será llamada \textbf{producto cup} (en cocadenas).
+	\[ \langle c \smile c', \sigma \rangle = \langle c, \sigma \circ \alpha_{p} \rangle \cdot \langle \psi, \sigma \circ \beta_{q} \rangle. \]
+	Notar que la fórmula determina sus valores en $R$, por lo que generalmente escribiremos $c \smile c'$ que efectivamente representará un elemento en $\C^{p+q}(X;R)$. Esta operación será llamada \textbf{producto cup} (en cocadenas).
 \end{definition}
 
 \begin{lemma}
@@ -208,7 +208,13 @@ Para ver que este producto en cocadenas induce un producto en cohomología, nece
 	que es bilineal y asociativa. La clase de cohomología $[z^{0}]$ actúa como un elemento unidad.
 \end{theorem}
 \begin{proof}
-	...
+	Para ver esto, notar que si $z^{p}$ y $z^{q}$ son cociclos, entonces
+	\[ \delta(z^{p} \smile z^{q}) = \delta z^{p} \smile z^{q} + (-1)^{p} z^{p} \smile \delta z^{q} = 0. \]
+	Es decir, producto cup de cociclos va a cociclo. Además, notar que la clase de cohomología de este producto depende solo de las clases de cohomología de $z^{p}$ y $z^{q}$, puesto que
+	\begin{align*}
+		(z^{p} + \delta d^{p-1}) \smile z^{q} &= z^{p} \smile z^{q} + \delta(d^{p-1} \smile z^{q}) \\
+		z^{p} \smile (z^{q} + \delta d^{q-1} &= z^{p} \smile z^{q} + (-1)^{p} \delta(z^{p} \smile d^{q-1}). \qedhere
+	\end{align*}
 \end{proof}
 
 \begin{theorem}
@@ -216,7 +222,14 @@ Para ver que este producto en cocadenas induce un producto en cohomología, nece
 	\[ h^{*}(c \smile c') = h^{*}(c) \smile h^{*}(c'). \]
 \end{theorem}
 \begin{proof}
-	...
+	Basta con ver que la fórmula se cumple en cocadenas. Sea $c \in C^{p}(X;R)$ y $c' \in C^{q}(X;R)$, entonces
+	\begin{align*}
+		\langle f^{\#} c \smile f^{\#} c', \sigma \rangle &= \langle f^{\#}c, \sigma \circ \alpha_{p} \rangle \cdot \langle f^{\#}c', \sigma \circ \beta_{q} \rangle \\
+		&= \langle c, f \circ \sigma \circ \alpha_{p} \rangle \cdot \langle c', f \circ \sigma \circ \beta_{q} \rangle \\
+		&= \langle c \smile c', f \circ \sigma \rangle \\
+		&= \langle f^{\#}(c \smile c'), \sigma \rangle.
+	\end{align*}
+	Es decir, $f^{\#} c \smile f^{\#} c' = f^{\#}(c \smile c')$.
 \end{proof}
 
 Con ello, tenemos lo necesario para describir la estructura de anillo de los grupos de cohomología.

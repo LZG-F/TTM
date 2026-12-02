@@ -1,5 +1,5 @@
+\newpage
 \section{Variedades}
-
 
 El objetivo de esta primera sección, será introducir la noción de variedad diferenciable, para luego asociarle apropiadamente la noción de espacio tangente. Con ello, tendremos lo suficiente para hablar de mapas entre variedades, sus diferenciales asociados e inmersiones. Para finalizar, dedicaremos un pequeño espacio para hablar del fibrado tangente, cuyo nombre nos dará una motivación para entender a qué nos referimos con fibrado. Para esta exposición, nos basamos en Tu \cite[\S 1, 5 y 8]{TuManifolds}.
 
@@ -340,11 +340,13 @@ Podemos pensar las inmersiones como si estuviesemos pidiendo que todos los espac
 	\end{figure}
 \end{example}
 
-\begin{example}
-	Podemos pensar la proyección $\pi \colon S^{n} \to \R P^{n}$ como una inmersión. En efecto, para un punto $p \in S^{n}$, podemos encontrar una vecindad $U$ de $p$ tal que no contenga a su antipodal. De esta manera, podemos notar que $\pi|_{U} \colon U \to \pi(U)$ es un difeomorfismo, por lo que
-	\[ \pi_{*,p} \colon T_{p}S^{n} \to T_{\pi(p)}\R P^{n} \]
-	es un isomorfismo lineal.
-\end{example}
+Un resultado de mucha importancia, pero que no demostraremos, es el siguiente
+
+\begin{theorem}[Inmersión de Whitney]\label{Teorema de Inmersión de Whitney}
+	Para toda variedad diferenciable compacta $M$, existe una inmersión $i \colon M \to \R^{N}$ para algún $N \in \N$.
+\end{theorem}
+
+Una pregunta implícita en el enunciado de este teorema es: ¿cuál es el $N$ óptimo para todas las variedades? Si bien no demostraremos el resultado para toda variedad, estudiaremos exactamente algunos casos que determinan la mejor cota.
 
 \subsection{El Fibrado Tangente}
 

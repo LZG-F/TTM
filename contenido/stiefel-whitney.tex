@@ -14,17 +14,17 @@ Damos inicio a esta sección introduciendo los axiomas que caracterizan a las cl
 	y $w_{i}(\xi)$ es igual a cero para $i > n$ si $\xi$ es un fibrado de $n$-planos.
 \end{axiom}
 
-\begin{axiom}[Naturalidad]
+\begin{axiom}[Naturalidad]\label{Naturalidad}
 	Si $f \colon B(\xi) \to B(\eta)$ está cubierto por un mapa de fibrados de $\xi$ a $\eta$, entonces
 	\[ w_{i}(\xi) = f^{*}w_{i}(\eta). \]
 \end{axiom}
 
-\begin{axiom}[Teorema del Producto de Whitney]
+\begin{axiom}[Teorema del Producto de Whitney]\label{Producto de Whitney}
 	Si $\xi$ y $\eta$ son fibrados sobre un mismo espacio base, entonces 
 	\[ w_{k}(\xi \oplus \eta) = \sum_{i=0}^{k} w_{i}(\xi) \smile w_{k-i}(\eta). \]
 \end{axiom}
 
-\begin{axiom}
+\begin{axiom}\label{Primera clase del tautológico es trivial}
 	Para el fibrado de linea $\gamma_{1}^{1}$ sobre $\P^{1}$, la clase de Stiefel-Whitney $w_{1}(\gamma_{1}^{1})$ es no nula.
 \end{axiom}
 
@@ -42,33 +42,44 @@ Tal como en el ejemplo, normalmente omitiremos el uso del símbolo $\smile$ para
 
 \subsection{Consecuencias de los Axiomas}
 
-\begin{lemma}
+\begin{proposition}
 	Si $\xi$ es isomorfo a $\eta$, entonces $w_{i}(\xi) = w_{i}(\eta)$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Dado que $\xi \cong \eta$, existe un homeomorfismo entre espacioes totales $f \colon E(\xi) \to E(\eta)$ que se restringe a la identidad en los espacios base. Es decir, $g = f|_{B} = \id_{B}$. Por lo tanto, $g^{*} = \id_{H^{i}(B;\Z \slash 2\Z)}$ para todo $i \geq 0$, y por axioma \ref{Naturalidad}:
+	\[ w_{i}(\xi) = g^{*}w_{i}(\eta) = w_{i}(\eta) \quad \forall i \geq 0. \qedhere \]
 \end{proof}
 
-\begin{lemma}
+\begin{proposition}\label{Clases de Stiefel-Whitney de fibrados triviales}
 	Si $\varepsilon$ es un fibrado vectorial trivial, entonces $w_{i}(\varepsilon) = 0$ para $i > 0$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Sea $\xi$ el fibrado trivial sobre un punto; es decir, tal que $E(\xi) = \{ * \} \times \R^n$. Dado que $\varepsilon$ es trivial, entonces $E(\varepsilon) = B \times \R^{n}$. Luego, notar que $\hat{f} \colon B \times \R^{n} \to \{ * \} \times \R^{n}$, dada por $\hat{f}(b,x) = (*,x)$, es un mapa de fibrados. Entonces, sobre los espacios base, $\hat{f}$ se restringe a $f \colon B \to \{ * \}$ la función constante, de tal manera que $f^{*} \xi \cong \varepsilon$, por proposición \ref{Mapa de fibrados implica pullback isomorfo a fibrado inicial}. Por axioma \ref{Naturalidad}, tenemos que
+	\[ w_{i}(\varepsilon) = f^{*}w_{i}(\xi). \]
+	Ahora, dado que $H^{i}(\{ * \}; \Z \slash 2 \Z) = 0$ para $i >0$, entonces $w_{i}(\xi) = 0$ para todo $i >0$, por lo que $w_{i}(\varepsilon) = 0$, para todo $i>0$.
 \end{proof}
 
-\begin{lemma}
+\begin{proposition}
 	Si $\varepsilon$ es trivial, entonces $w_{i}(\varepsilon \oplus \eta) = w_{i}(\eta)$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Por proposición \ref{Clases de Stiefel-Whitney de fibrados triviales}, $w_{i}(\varepsilon) = 0$ para $i > 0$. Luego, por axioma \ref{Producto de Whitney}, se cumple que
+	\[ w_{i}(\varepsilon \oplus \eta) = \sum_{k=0}^{i} w_{k}(\varepsilon) w_{i-k}(\eta) = w_{0}(\varepsilon) w_{i}(\eta) = w_{i}(\eta). \qedhere \]
 \end{proof}
 
-\begin{lemma}
+\begin{proposition}
 	Si $\xi$ es un fibrado de $n$-planos con una métrica Euclidiana que posee una sección cruzada no nula, entonces $w_{n}(\xi) = 0$. Aún más, si $\xi$ posee $k$ secciones cruzadas linealmente independientes, entonces
 	\[ w_{n-k+1}(\xi) = w_{n-k+2}(\xi) = \cdots = w_{n}(\xi) = 0. \]
-\end{lemma}
+\end{proposition}
 \begin{proof}
-	...
+	Veamos el caso en que $\xi$, fibrado de $n$-planos sobre $B$, posee $k$ secciones cruzadas linealmente independientes. Si demostramos que dentro de $\xi$ vive como sub-fibrado un fibrado trivial $\varepsilon$ de $k$-planos, entonces la demostración se sigue de que $\xi \cong \varepsilon \oplus \varepsilon^{\perp}$, donde $\varepsilon^{\perp}$ tiene dimensión $n-k$, pues implica que $w_{i}(\xi) = w_{i}(\varepsilon \oplus \varepsilon^{\perp}) = w_{i}(\varepsilon^{\perp})$. \par
+	Ahora bien, sean $s_{1}, \dots, s_{k}$ las $k$ secciones cruzadas linealmente independientes en $\xi$. Definimos el subespacio vectorial 
+	\[ F_{b}(\varepsilon) = \sspan \{ s_{1}(b),\dots,s_{k}(b) \} \subset F_{b}(\xi), \]
+	donde claramente $\dim F_{b}(\varepsilon) = k$. Luego, sea 
+	\[ E(\varepsilon) = \bigcup_{b \in B} F_{b}(\varepsilon) \subset E(\xi), \]
+	dotado de la topología subespacio y cuya proyección es la restricción de $\pi_{\xi}$. Por último, definimos $f \colon B \times \R^{k} \to E(\varepsilon)$ por
+	\[ (b,(t_{1},\dots,t_{k})) \mapsto \sum_{i=1}^{k} t_{i}s_{i}(b). \]
+	Este mapa es claramente continuo y tal que su restricción a cada fibra es un isomorfismo de espacios vectoriales. Por lo tanto, por proposición \ref{Herramienta para demostrar teorema}, tenemos que $\varepsilon \cong \varepsilon_{B}^{k}$. Es decir, $\varepsilon$ es un fibrado trivial de $k$-planos, que es además sub-fibrado de $\xi$.
 \end{proof}
 
 Un caso particular del axioma 3 que es interesante revisar es cuando la suma de Whitney $\xi \oplus \eta$ es trivial. Por el lemma 5.2, se cumplen las siguientes relaciones
@@ -109,7 +120,10 @@ Es claro que esta igualdad nos está diciendo que los elementos coinciden en cad
 	forma un grupo conmutativo con la multiplicación.
 \end{lemma}
 \begin{proof}
-	...
+	La inversa
+	\[ \overline{w} = 1 + \overline{w}_{1} + \overline{w}_{2} + \cdots \]
+	de un elemento $w \in H^{\Pi}(B; \Z \slash 2\Z)$ está dada por un algoritmo inductivo
+	\[ \overline{w}_{n} = w_{1} \overline{w}_{n-1} + w_{2} \overline{w}_{n-2} + \cdots + w_{n-1} \overline{w}_{1} + w_{n}. \qedhere \]
 \end{proof}
 
 Ahora, consideremos dos fibrados vectoriales $\xi$ y $\eta$ sobre el mismo espacio base. Ya establecimos que podemos escribir
@@ -131,10 +145,10 @@ Con estas herramientas, buscamos calcular las clases de Stiefel-Whitney en algun
 	La clase total de Stiefel-Whitney del fibrado tangente de la esfera unitaria $S^{n}$ es igual a $1$. Esto nos dice que el fibrado tangente de $S^{n}$ y el fibrado trivial sobre $S^{n}$ no puede ser distinguido mediante clases de Stiefel-Whitney.
 \end{example}
 \begin{proof}
-	...
+	Primero, notar que $S^{1}$ es paralelizable, por lo que $w(S^{1}) = 1$ es claro. Ahora, notemos que el fibrado tangente de la $n$-esfera vive como sub-fibrado del fibrado trivial $\varepsilon^{n+1}$. Entonces, $w(S^{n}) = \overline{w}(\nu)$. Ahora bien, notar que $\nu$ es un fibrado de lineas, por lo que $w_{i}(\nu) = 0$ para $i \geq 2$. Por otro lado, si $n \geq 2$, entonces $H^{1}(S^{n}; \Z \slash 2\Z) = 0$, por lo que $w_{1}(\nu) = 0$. Es decir, para $n \geq 2$, $w(\nu) = 1$. Es decir, $w(S^{n}) = 1$ para $n \geq 1$.
 \end{proof}
 
-Durante el resto de esta sección nos centraremos principalmente en los fibrados asociados a los espacios proyectivos $\P^{n}$. Recordemos, de la sección anterior, que el grupo $H^{i}(\P^{n}; \Z \slash 2\Z)$ es el grupo cíclico de orden $2$ para $0 \leq i \leq n$ y es cero para valores mayores de $i$. Aún más, si $a$ denota el elemento no nulo de $H^{1}(\P^{n}; \Z \slash 2\Z)$, entonces el anillo de cohomología de $\P^{n}$ está dado por
+Durante el resto de esta sección nos centraremos principalmente en los fibrados asociados a los espacios proyectivos reales, que denotaremos por $\P^{n}$ (en vez de $\R P^{n}$). Recordemos, de la sección anterior, que el grupo $H^{i}(\P^{n}; \Z \slash 2\Z)$ es el grupo cíclico de orden $2$ para $0 \leq i \leq n$ y es cero para valores mayores de $i$. Aún más, si $a$ denota el elemento no nulo de $H^{1}(\P^{n}; \Z \slash 2\Z)$, entonces el anillo de cohomología de $\P^{n}$ está dado por
 \[ H^{*}(\P^{n}; \Z \slash 2\Z) \cong (\Z \slash 2\Z) \slash (a^{n+1}). \]
 
 % Mencionar que el mapa f^{*} \colon H^{n}(\P^{n}, \Z \slash 2\Z) \to H^{n}(S^{n}, \Z \slash 2\Z) cumple que f^{*}(a^{n}) = (f^{*}a)^{n}, aunque esto es algo que quiero mencionar en la sección de cohomología, cuando mencione el lemma que relaciona el producto cup con los mapas inducidos.
@@ -144,7 +158,10 @@ Durante el resto de esta sección nos centraremos principalmente en los fibrados
 	\[ w(\gamma_{n}^{1}) = 1 + a. \]
 \end{example}
 \begin{proof}
-	...
+	La inclusión $j \colon \P^{1} \to \P^{n}$ claramente está cubierta por un mapa de fibrados entre $\gamma_{1}^{1}$ y $\gamma_{n}^{1}$. Por axioma \ref{Naturalidad},
+	\[ j^{*} w_{1}(\gamma_{n}^{1}) = w_{1}(\gamma_{1}^{1}). \]
+	Ahora bien por axioma \ref{Primera clase del tautológico es trivial}, $w_{1}(\gamma_{1}^{1}) \neq 0$, y como $j^{*}$ es homomorfismo, entonces $w_{1}(\gamma_{n}^{1}) = a$, el único elemento no nulo en $H^{1}(\P^{n}; \Z \slash 2 \Z)$. Dado que es un fibrado de lineas, $w_{i}(\gamma_{n}^{1}) = 0$ para $i \geq 2$, por lo que
+	\[ w(\gamma_{n}^{1}) = 1 + a. \qedhere \]
 \end{proof}
 
 \begin{example}
@@ -152,17 +169,38 @@ Durante el resto de esta sección nos centraremos principalmente en los fibrados
 	\[ w(\gamma^{\perp}) = 1 + a + a^{2} + \cdots + a^{n}. \]
 \end{example}
 \begin{proof}
-	...
+	Por dualidad de Whitney \ref{Dualidad de Whitney}, tenemos que
+	\[ w(\gamma^{\perp}) = \overline{w}(\gamma_{n}^{1}) = (1 + a)^{-1} = 1 + a + a^{2} + \cdots + a^{n}.  \qedhere \]
 \end{proof}
+
+\begin{example}
+	Sea $\tau$ el fibrado tangente de $\P^{n}$.
+\end{example}
+\begin{lemma}\label{Tangente del proyectivo isomorfo a Hom}
+	El fibrado tangente $\tau$ de $\P^{n}$ es isomorfo a $\Hom(\gamma_{n}^{1}, \gamma^{\perp})$.
+\end{lemma}
+
+No estamos completamente interesados en la demostración de este lemma. Esencialmente, esto se sigue de ver que $\mathbf{T}\P^{n}$ puede ser identificado por el conjunto de todos los pares $\{ (x,v), (-x,-v) \}$ que satisfacen
+\[ x \cdot x = 1,\quad x \cdot v = 0. \]
+Luego, cada uno de estos pares determina un mapa lineal $l \colon L \to L^{\perp}$, donde $l(x) = v$. Es decir, el espacio tangente de $\P^{n}$ en $\{ \pm x \}$ es isomorfo a $\Hom(L, L^{\perp})$. Simplemente faltaría completar algún que otro detalle de este comentario para completar la demostración. \par
 
 Utilizando algunas de las propiedades que hemos enunciado hasta este momento, somos capaces de calcular $w(\P^{n})$.
 
 \begin{theorem}\label{Clase del Tangente}
-	La suma de Whitney $\tau \oplus \varepsilon^{1}$ es isomorfo a la suma de Whitney de $n+1$ fibrados canónicos, $\gamma_{n}^{1} \oplus \cdots \oplus \gamma_{n}^{1}$. Luego, la clase total de Stiefel-Whitney de $\P^{n}$ está dada por
+	La suma de Whitney $\tau \oplus \varepsilon^{1}$ es isomorfo a la suma de Whitney de $n+1$ fibrados tautológicos, $\gamma_{n}^{1} \oplus \cdots \oplus \gamma_{n}^{1}$. Luego, la clase total de Stiefel-Whitney de $\P^{n}$ está dada por
 	\[ w(\P^{n}) = (1 + a)^{n+1} = 1 + \binom{n+1}{1} a + \binom{n+1}{2} a^{2} + \cdots \binom{n+1}{n} a^{n}. \]
 \end{theorem}
 \begin{proof}
-	...
+	Recordemos que, por proposición \ref{Fibrado con metrica Euclidiana isomorfo a fibrado dual}, tenemos que $\gamma_{n}^{1} \cong \Hom(\gamma_{n}^{1}, \varepsilon^{1})$. Además, por lemma \ref{Tangente del proyectivo isomorfo a Hom}, tenemos que $\tau \cong \Hom(\gamma_{n}^{1}, \gamma^{\perp})$. Por último, no es difícil ver que $\Hom(\gamma_{n}^{1}, \gamma_{n}^{1}) \cong \varepsilon^{1}$. Con todo esto, tenemos que
+	\begin{align*}
+		\tau \oplus \varepsilon^{1} &\cong \Hom(\gamma_{n}^{1}, \gamma^{\perp}) \oplus \Hom(\gamma_{n}^{1}, \gamma_{n}^{1}) \\
+		&\cong \Hom(\gamma_{n}^{1}, \gamma^{\perp} \oplus \gamma_{n}^{1}) \\
+		&\cong \Hom(\gamma_{n}^{1}, \varepsilon^{n+1}) \\
+		&\cong \Hom(\gamma_{n}^{1}, \varepsilon^{1}) \oplus \cdots \oplus \Hom(\gamma_{n}^{1}, \varepsilon^{1}) \\
+		&\cong \gamma_{n}^{1} \oplus \cdots \oplus \gamma_{n}^{1},
+	\end{align*}
+	donde estamos sumando $n+1$ fibrados tautológicos. Es decir,
+	\[ w(\tau) = w(\gamma_{n}^{1})^{n+1} = (1+a)^{n+1}. \qedhere \]
 \end{proof}
 
 El siguiente corolario nos da una obstrucción a la posibilidad de paralelizar el fibrado tangente de cada espacio proyectivo.
@@ -171,7 +209,13 @@ El siguiente corolario nos da una obstrucción a la posibilidad de paralelizar e
 	La clase $w(\P^{n})$ es igual a $1$ si y solo si $n+1$ es una potencia de $2$. Por lo tanto, los único espacios proyectivos que pueden ser paralelizables son $\P^{1},\P^{3},\P^{7},\P^{15},\dots$.
 \end{corollary}
 \begin{proof}
-	...
+	La identidad $(a + b)^{2} = a^{2} + b^{2}$ módulo $2$, implica que
+	\[ (1 + a)^{2^{r}} = 1 + a^{2^{r}}. \]
+	Luego, si $n+1 = 2^{r}$, entonces
+	\[ w(\P^{n}) = (1 + a)^{n+1} = 1 + a^{n+1} = 1. \]
+	Para probar el converso, suponemos que $n$ no es una potencia de $2$. Es decir, podemos escribir $n+1 = 2^{r} m$ con $m > 1$ impar. Entonces,
+	\[ w(\P^{n}) = (1+a)^{n+1} = (1+a^{2^{r}})^{m} = 1 + ma^{2^{r}} + \cdots \neq 1, \]
+	pues $2^{r} < n+1$, lo que contradice nuestra suposición.
 \end{proof}
 
 He aquí una ocasión en que las clases de Stiefel-Whitney son capaces de darnos información, pero terminan no siendo completamente determinantes. En efecto, se puede ver que $\P^{1}, \P^{3}$ y $\P^{7}$ son paralelizables. En cambio, los espacios proyectivos de mayor dimensión $\P^{15},\P^{31},\dots$ no son paralelizables. \\[0.1pt]
@@ -205,5 +249,11 @@ El caso más impresionante en $\P^{n}$ es cuando $n$ es una potencia de $2$, y e
 	Si $\P^{2^{r}}$ puede ser inmerso en $\R^{2^{r} + k}$, entonces $k \geq 2^{r} - 1$.
 \end{theorem}
 \begin{proof}
-	...
+	Por el dualidad de Whitney \ref{Dualidad de Whitney}, debe ocurrir que $w_{i}(\nu)$ para $i > k$, donde $\nu$ es el fibrado ortogonal asociado a $\P^{2^{r}}$. Ahora, notemos que
+	\[ w(\P^{2^{r}}) = (1+a)^{2^{r} + 1} = 1 + a + a^{2^{r}}. \]
+	Ahora, si utilizamos el algoritmo para construir las inversas de las clases totales, obtenemos que
+	\[ \overline{w}(\P^{2^{r}}) = 1 + a + a^{2} + \cdots + a^{2^{r}-1}. \]
+	Ahora bien, tal como dijimos, $w_{i}(\nu) = 0$ para $i > k$, y como $w(\nu) = \overline{w}(\P^{2^{r}})$, es claro que $k$ debe ser por lo menos $2^{r} - 1$.
 \end{proof}
+
+Estos son los ejemplos que mencionamos al hablar del teorema de inmersión de Whitney \ref{Teorema de Inmersión de Whitney}. En efecto para $n$-variedades, la mejor cota es exactamente $N = 2n - 1$. Es decir, para toda $n$-variedad, podemos encontrar una inmersión hacia $\R^{2n-1}$.

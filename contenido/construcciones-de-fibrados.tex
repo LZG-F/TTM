@@ -33,18 +33,18 @@ Es importante notar que si $\xi$ es trivial, entonces $f^{*}\xi$ también lo ser
 El anterior diagrama conmutativo sugiere el siguiente concepto que, a priori, es más general. El lemma que vendrá luego dejará en claro por qué esto es sólo \textit{a priori}.
 
 \begin{definition}
-	Sean $\xi$ y $\eta$ fibrados vectoriales. Un \textbf{mapa de fibrados} desde $\xi$ a $\eta$ es una función continua
-	\[ g \colon E(\xi) \to E(\eta), \]
-	tal que envía cada espacio vectorial $F_{b}(\xi)$ hacia un espacio vectorial $F_{b'}(\eta)$ de manera isomorfa.
+	Sean $\eta$ y $\xi$ fibrados vectoriales. Un \textbf{mapa de fibrados} desde $\eta$ a $\xi$ es una función continua
+	\[ g \colon E(\eta) \to E(\xi), \]
+	tal que envía cada espacio vectorial $F_{b}(\eta)$ hacia un espacio vectorial $F_{b'}(\xi)$ de manera isomorfa.
 \end{definition}
 
 Definiendo $\bar{g}(b) = b'$, es claro que la función resultante
-\[ \bar{g} \colon B(\xi) \to B(\eta), \]
+\[ \bar{g} \colon B(\eta) \to B(\xi), \]
 es continua.
 
-\begin{lemma}
-	Si $g \colon E(\xi) \to E(\eta)$ es un mapa de fibrados, con $\bar{g}$ su mapa correspondiente entre espacios bases, entonces $\eta$ es isomorfo al fibrado inducido $\bar{g}^{*}\xi$.
-\end{lemma}
+\begin{proposition}\label{Mapa de fibrados implica pullback isomorfo a fibrado inicial}
+	Si $g \colon E(\eta) \to E(\xi)$ es un mapa de fibrados, con $\bar{g}$ su mapa correspondiente entre espacios bases, entonces $\eta$ es isomorfo al fibrado inducido $\bar{g}^{*}\xi$.
+\end{proposition}
 \begin{proof}
 	Definamos $h \colon E(\eta) \to E(\bar{g} \xi)$ por
 	\[ h(e) = (\pi(e), g(e)), \]
@@ -91,7 +91,7 @@ Sea $\eta$ un fibrado vectorial Euclidiano. Definimos $F_{b}(\xi^{\perp})$ como 
 	$\xi^{\perp}$ será llamado el \textbf{complemento ortogonal} de $\xi$ en $\eta$.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{Descomposición con sub-fibrado y ortogonal}
 	$E(\xi^{\perp})$ es el espacio total de un sub-fibrado $\xi^{\perp} \subset \eta$. Aún más, $\eta$ es isomorfo a la suma de Whitney $\xi \oplus \xi^{\perp}$.
 \end{theorem}
 \begin{proof}
@@ -137,7 +137,7 @@ En particular, recordemos que $\Hom(V,W)$ es el espacio vectorial de todas las t
 
 Una herramienta que nos será de utilidad durante en una sección próxima es la siguiente.
 
-\begin{proposition}
+\begin{proposition}\label{Fibrado con metrica Euclidiana isomorfo a fibrado dual}
 	Si un fibrado vectorial $\xi$ posee una métrica Euclidiana, entonces $\xi$ es isomorfo al fibrado $\Hom(\xi, \varepsilon^{1})$.
 \end{proposition}
 \begin{proof}

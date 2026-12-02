@@ -54,12 +54,14 @@ Si bien saber calcular ejemplos es algo importante en topología algebraica, dec
 	Los elementos en $\ker \delta$ son llamados \textbf{co-ciclos} y los elementos en $\im \delta$ son llamados \textbf{co-fronteras}.
 \end{definition}
 
+Veamos, entonces, algunos ejemplos de grupos de cohomología. Estos nos serán útiles para luego entender el anillo de cohomología que se forma al juntar todos estos espacios. Hacer estos cálculos es mucho más sencillo en otros tipos de cohomología, como puede ser la simplicial o la celular. Ahora bien, es posible construir isomorfismos hacia estas cohomologías, por lo que introducir la teoría en términos singulares y calcular con otras cohomologías tiene sentido. En caso de estar interesado en algunas técnicas para calcular la cohomología de ciertos espacios, ver Hatcher \cite[\S 3]{HatcherAlgTop}.
+
 \begin{example}[Cohomología de un punto]
-	Utilizamos cohomología simplicial para hacer el cáculo. En efecto, notar que $C_{0}(\{ * \})$ está generado por un vértice, y $C_{n}(\{ * \}) = 0$ para todo $n > 0$. Luego, $C^{0}(\{ * \}, \Z \slash 2 \Z) = \Hom(C_{0}(\{ * \}); \Z \slash 2\Z) \cong \Z \slash 2\Z$ y $C^{n}(\{ * \}, \Z \slash 2 \Z) = 0$ para todo $n > 0$. Por lo tanto,
+	Los grupos de cohomología de un punto están dados por
 	\begin{align*}
 		H^{k}(\{ * \}, \Z \slash 2\Z) = \begin{cases}
 			\Z \slash 2\Z \quad & \text{si } k=0 \\
-			0 & \text{si } k > 0
+			0 & \text{si } k > 0.
 		\end{cases} 
 	\end{align*}
 \end{example}
@@ -251,15 +253,15 @@ Procedemos a dar ejemplos de anillos de cohomología con coeficientes en $\Z \sl
 \end{example}
 
 \begin{example}
-	En el caso de la esfera $S^{n}$, recordar que sus cohomologías son $\Z \slash 2 \Z$ en dimensiones $0$ y $n$, y cero en toda otra dimensión. Luego, solo debemos entender el producto en $H^{n}(S^{n}; \Z \slash 2 \Z)$, puesto que multiplicar con el elemento en $H^{0}(S^{n}; \Z \slash 2\Z)$, es simplemente multiplicar por la unidad. Pero notar que si $x \in H^{n}(S^{n}; \Z \slash 2\Z)$ no nulo, entonces $x \smile x \in H^{2n}(S^{n}; \Z \slash 2\Z) = 0$. Es decir, $x^{2} = 0$, por lo que
+	En el caso de la esfera $S^{n}$, recordar que sus cohomologías son $\Z \slash 2 \Z$ en dimensiones $0$ y $n$, y cero en toda otra dimensión. Luego, solo debemos entender el producto en $H^{n}(S^{n}; \Z \slash 2 \Z)$, puesto que multiplicar con el elemento en $H^{0}(S^{n}; \Z \slash 2\Z)$, es simplemente multiplicar por la unidad. Ahora bien, notar que si $x \in H^{n}(S^{n}; \Z \slash 2\Z)$ no nulo, entonces $x \smile x \in H^{2n}(S^{n}; \Z \slash 2\Z) = 0$. Es decir, $x^{2} = 0$, por lo que
 	\[ H^{*}(S^{n}; \Z \slash 2 \Z) \cong (\Z \slash 2\Z)[x] \slash (x^{2}), \quad x \in H^{n}(S^{n}; \Z \slash 2\Z). \]
 \end{example}
 
 \begin{example}
-	El caso de los espacios proyectivos $\R P^{n}$ se requieren técnicas que, por temas de extensión, no veremos. Para ver una demostración de su estructura de anillo, referirse a Hatcher \cite{HatcherAlgTop}. Ahora bien, es un ejemplo que nos será de mucha utilidad en la próxima sección, por lo que lo asumimos en lo que resta de informe:
+	El caso de los espacios proyectivos $\R P^{n}$ se requieren técnicas que, por temas de extensión, no veremos. Para ver una demostración de su estructura de anillo, referirse a Hatcher \cite[\S 3]{HatcherAlgTop}. Ahora bien, es un ejemplo que nos será de mucha utilidad en la próxima sección, por lo que lo asumimos en lo que resta de informe:
 	\[ H^{*}(\R P^{n}; \Z \slash 2 \Z) \cong (\Z \slash 2 \Z)[a] \slash (a^{n+1}), \quad a \in H^{1}(\R P^{n}; \Z \slash 2 \Z). \]
 \end{example}
 
-Notemos que en cada uno de estos ejemplos, los anillos son en realidad, anillos de polinomios cocientados por una relación sobre sus generadores. Otro ejemplo de ello, es el del $n$-toro $T^{n} = (S^{1})^{n}$, que tiene por anillo de cohomología:
+Notemos que en cada uno de estos ejemplos, los anillos son, en realidad, anillos de polinomios cocientados por una relación sobre sus generadores. Otro ejemplo por el estilo, es el del $n$-toro $T^{n} = (S^{1})^{n}$, que tiene por anillo de cohomología:
 \[ H^{*}(T^{n}; \Z \slash 2\Z) \cong (\Z \slash 2\Z)[x_{1},\dots,x_{n}] \slash (x_{1}^{2},\dots,x_{n}^{2}), \quad x^{i} \in H^{1}(T^{n}; \Z \slash 2\Z). \]
 De cualquier manera, pasando hacia la próxima sección, los únicos ejemplos de anillos de cohomología que nos importarán serán los del punto, la $n$-esfera y los espacios proyectivos.

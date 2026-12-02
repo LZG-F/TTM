@@ -1,10 +1,10 @@
-\newpage
+%\newpage
 \section{Cohomología}
 
 
 Durante esta sección, introduciremos las definiciones y resultados relacionados a cohomología que más nos interesarán para la siguiente sección. Optamos por definir todo en términos de cohomología singular, puesto que permite que la exposición sea más fluida, sin tener que recurrir a mucha teoría extra para que todo haga sentido. Nos basamos principalmente en Hatcher \cite[\S 2]{HatcherAlgTop} y en Milnor-Stasheff \cite[Apéndice A.1]{ClasesCaracteristicas} para ello. \par
 %Si bien esta es nos da una ventaja expositiva, el acercamiento singular no permite hacer cálculos sobre espacios particulares de manera agradable. En su contraparte, asumiremos el isomorfismo con otras teorías de cohomología que sí permiten hacer cálculos interesantes.
-Además, durante este informe, nos importará principalmente hablar de cohomología con coeficientes en $\Z \slash 2\Z$. Si bien la construcción inicial de la cohomología será para cualquier anillo $R$, al dar ejemplos, nos restringiremos a $\Z \slash 2\Z$.
+Si bien saber calcular ejemplos es algo importante en topología algebraica, decidimos por simplemente presentar los ejemplos sin sus cálculos respectivos. Una razón para esta decisión es simplemente la extensión de este texto, pero esto no será un problema mayor, pues lo que nos interesará de cohomología es su estructura y algunos ejemplos concretos. Además, durante este informe, nos importará principalmente hablar de cohomología con coeficientes en $\Z \slash 2\Z$. Si bien la construcción inicial de la cohomología será para cualquier anillo $R$, al dar ejemplos, nos restringiremos a $\Z \slash 2\Z$.
 
 \subsection{Cohomología Singular}
 
@@ -64,31 +64,32 @@ Además, durante este informe, nos importará principalmente hablar de cohomolog
 	\end{align*}
 \end{example}
 
-El siguiente teorema nos permite afirmar que $H^{n}(C;G)$ está completamente determinado por $G$ y por los grupos de homología $H_{n}(C)$.
+%El siguiente teorema nos permite afirmar que $H^{n}(C;G)$ está completamente determinado por $G$ y por los grupos de homología $H_{n}(C)$.
 
-\begin{theorem}[de Coeficientes Universales]
-	Dado un complejo de cadenas $\{ C_{\bullet}, \partial_{\bullet} \}$, sus grupos de cohomología $H^{n}(C;\Z \slash 2\Z)$ están determinados por sequencias exactas cortas que se escinden:
-	\[ 0 \to \Ext(H_{n-1}(C), \Z \slash 2 \Z) \to H^{n}(C; \Z \slash 2\Z) \xrightarrow{h} \Hom(H_{n}(C), \Z \slash 2 \Z) \to 0. \]
-\end{theorem}
+%\begin{theorem}[de Coeficientes Universales]
+%	Dado un complejo de cadenas $\{ C_{\bullet}, \partial_{\bullet} \}$, sus grupos de cohomología $H^{n}(C;\Z \slash 2\Z)$ están determinados por sequencias exactas cortas que se escinden:
+%	\[ 0 \to \Ext(H_{n-1}(C), \Z \slash 2 \Z) \to H^{n}(C; \Z \slash 2\Z) \xrightarrow{h} \Hom(H_{n}(C), \Z \slash 2 \Z) \to 0. \]
+%\end{theorem}
 
-No es de nuestro interés saber qué es exactamente $\Ext(H,G)$, pero las siguientes propiedades son útiles para calcular los grupos de cohomología a partir de los de homología.
-\begin{itemize}
-	\item $\Ext(0, \Z \slash 2 \Z) = 0$.
-
-	\item $\Ext(\Z, \Z \slash 2\Z) = 0$.
-
-	\item $\Ext(\Z \slash 2 \Z, \Z \slash 2 \Z) \cong \Z \slash 2\Z$.
-\end{itemize}
+%No es de nuestro interés saber qué es exactamente $\Ext(H,G)$, pero las siguientes propiedades son útiles para calcular los grupos de cohomología a partir de los de homología.
+%\begin{itemize}
+%	\item $\Ext(0, \Z \slash 2 \Z) = 0$.
+%
+%	\item $\Ext(\Z, \Z \slash 2\Z) = 0$.
+%
+%	\item $\Ext(\Z \slash 2 \Z, \Z \slash 2 \Z) \cong \Z \slash 2\Z$.
+%\end{itemize}
 
 \begin{example}[Esferas]
-	Sabemos que la homología de $S^{n}$ está dada por
-	\begin{align*}
-		H_{k}(S^{n}) = \begin{cases}
-			\Z \quad & \text{si } k = 0, n \\
-			0 & \text{si } k \neq 0, n;
-		\end{cases}
-	\end{align*}
-	dado que es conexa y orientable para todo $n$. Ahora, notar que $\Ext(\Z, \Z \slash 2\Z) = 0$, $\Ext(0, \Z \slash 2\Z) = 0$ y $\Hom(\Z, \Z \slash 2 \Z) \cong \Z \slash 2\Z$. Por lo tanto,
+%	Sabemos que la homología de $S^{n}$ está dada por
+%	\begin{align*}
+%		H_{k}(S^{n}) = \begin{cases}
+%			\Z \quad & \text{si } k = 0, n \\
+%			0 & \text{si } k \neq 0, n;
+%		\end{cases}
+%	\end{align*}
+%	dado que es conexa y orientable para todo $n$. Ahora, notar que $\Ext(\Z, \Z \slash 2\Z) = 0$, $\Ext(0, \Z \slash 2\Z) = 0$ y $\Hom(\Z, \Z \slash 2 \Z) \cong \Z \slash 2\Z$. Por lo tanto,
+	Los grupos de cohomología de las $n$-esferas $S^{n}$ están dados por
 	\begin{align*}
 		H^{k}(S^{n}; \Z \slash 2 \Z) = \begin{cases}
 			\Z \slash 2\Z \quad & \text{si } k = 0,n \\
@@ -97,16 +98,17 @@ No es de nuestro interés saber qué es exactamente $\Ext(H,G)$, pero las siguie
 	\end{align*}
 \end{example}
 
-\begin{example}
-	Calcular la homología de $\R P^{n}$ requiere de trabajo que no va al caso de este informe, por lo que simplemente la asumimos:
-	\[ H_{k}(\R P^{n}) = \begin{cases}
-		\Z & \text{si } k = 0 \\
-		\Z \slash 2\Z \quad & \text{si } k \text{ es impar con } 0 < k < n \\
-		0 & \text{si } k \text{ es par con } 0 < k < n \\
-		\Z & \text{si } k = n, \text{ con $n$ impar} \\
-		0 & \text{ si } k = n, \text{ con $n$ par}.
-	\end{cases} \]
-	Notar que su homología en dimensión $n$ depende de si $n$ es par o impar. Luego, su cohomología es
+\begin{example}[Espacios Proyectivos]
+	%Calcular la homología de $\R P^{n}$ requiere de trabajo que no va al caso de este informe, por lo que simplemente la asumimos:
+	%\[ H_{k}(\R P^{n}) = \begin{cases}
+	%	\Z & \text{si } k = 0 \\
+	%	\Z \slash 2\Z \quad & \text{si } k \text{ es impar con } 0 < k < n \\
+	%	0 & \text{si } k \text{ es par con } 0 < k < n \\
+	%	\Z & \text{si } k = n, \text{ con $n$ impar} \\
+	%	0 & \text{ si } k = n, \text{ con $n$ par}.
+	%\end{cases} \]
+	%Notar que su homología en dimensión $n$ depende de si $n$ es par o impar. Luego, su cohomología es
+	Los grupos de cohomología de los espacios proyectivos $\R P^{n}$ están dados por
 	\[ H^{k}(\R P^{n}; \Z \slash 2\Z) = \begin{cases}
 		\Z \slash 2\Z \quad & \text{si } 0 \leq k \leq n \\
 		0 & \text{si } k > n.
